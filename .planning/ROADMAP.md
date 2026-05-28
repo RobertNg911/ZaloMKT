@@ -33,7 +33,7 @@ ZaloMKT will be built in 7 phases, from Tauri desktop app foundation (scaffold, 
 **Plans**: 2 plans (2 waves)
 
 Plans:
-- [ ] 01-foundation-01-PLAN.md — Tauri scaffold, SQLite schema, internal auth (Wave 1)
+- [x] 01-foundation-01-PLAN.md — Tauri scaffold, SQLite schema, internal auth (Wave 1)
 - [ ] 01-foundation-02-PLAN.md — Zalo OA OAuth, system tray, token auto-refresh (Wave 2)
 
 ### Phase 2: Contact Import
@@ -109,7 +109,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/2 | Planned | - |
+| 1. Foundation | 1/2 | In progress | 2026-05-28 |
 | 2. Contact Import | 0/0 | Not started | - |
 | 3. Template Integration | 0/0 | Not started | - |
 | 4. Send Engine | 0/0 | Not started | - |

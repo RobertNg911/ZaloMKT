@@ -9,7 +9,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Authentication & OAuth
 
-- [ ] **AUTH-01**: User can log in to the app with local credentials (session-based)
+- [x] **AUTH-01**: User can log in to the app with local credentials (session-based)
 - [ ] **AUTH-02**: User can connect Zalo OA via OAuth authorization code flow
 - [ ] **AUTH-03**: OA access token is stored encrypted (OS-level via Tauri)
 - [ ] **AUTH-04**: User can manually refresh OA access token
@@ -61,7 +61,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **SYS-01**: App minimizes to system tray, continues running background scheduling
 - [ ] **SYS-02**: OAuth auto-refresh runs hourly to prevent token expiry
-- [ ] **SYS-03**: App stores all data locally in SQLite database
+- [x] **SYS-03**: App stores all data locally in SQLite database
 
 ## v2 Requirements
 
@@ -102,7 +102,7 @@ Explicitly excluded. Documented to prevent scope creep.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 | Phase 1 | Pending |
+| AUTH-01 | Phase 1 | Complete |
 | AUTH-02 | Phase 1 | Pending |
 | AUTH-03 | Phase 1 | Pending |
 | AUTH-04 | Phase 1 | Pending |
@@ -139,7 +139,7 @@ Explicitly excluded. Documented to prevent scope creep.
 | DASH-08 | Phase 6 | Pending |
 | SYS-01 | Phase 1 | Pending |
 | SYS-02 | Phase 1 | Pending |
-| SYS-03 | Phase 1 | Pending |
+| SYS-03 | Phase 1 | Complete |
 
 **Coverage:**
 - v1 requirements: 38 total
