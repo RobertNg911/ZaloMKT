@@ -2,7 +2,7 @@
 
 ## What This Is
 
-Internal web platform for bulk ZBS Template Message sending via Zalo Official Account. The marketing/CSKH team imports phone number lists from CSV/Excel, composes ZBS templates (transaction, customer care, promotion), schedules campaigns, and tracks delivery results through a dashboard — all without touching Zalo's admin interface directly.
+Internal desktop app for bulk ZBS Template Message sending via Zalo Official Account. Built with Tauri (Rust + React), runs on Windows with system tray support. The marketing/CSKH team imports phone numbers from CSV/Excel, composes ZBS templates, schedules campaigns, and tracks delivery results through a dashboard — all without touching Zalo's admin interface directly.
 
 ## Core Value
 
@@ -43,19 +43,22 @@ The platform wraps the Zalo OA API v3.0 / ZBS API, handling OAuth token lifecycl
 
 ## Constraints
 
-- **Tech Stack**: Web application — TBD during research (likely Node.js/TypeScript or Python)
+- **Tech Stack**: Desktop app — Tauri (Rust backend + React frontend)
 - **API**: Zalo OA API v3.0 + ZBS Template Message API
 - **Scale**: <1,000 messages/day, single OA, internal users only
-- **Auth**: Internal login (no public signup)
-- **Security**: OA access tokens must be stored securely
+- **Auth**: Simple internal login (no public signup)
+- **Security**: OA access tokens must be stored securely (OS-level encryption via Tauri)
+- **Desktop**: System tray support, background process for scheduling
 
 ## Key Decisions
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Internal tool, not SaaS | Small scale, single team, no multi-tenancy needed | — Pending |
-| Web-based UI | Internal team needs visual campaign management | — Pending |
+| Internal tool, not SaaS | Small scale, single team, no multi-tenancy needed | ✓ Good |
+| Desktop app (Tauri) | User wants Windows desktop app with system tray, lighter than Electron | — Pending |
 | ZBS Template Message only | Official API, compliant, no ban risk | — Pending |
+| Rust backend + React frontend | Tauri's architecture — Rust handles API calls, SQLite, scheduling; React renders UI | — Pending |
+| Background scheduling | System tray + cron scheduler for timed campaigns | — Pending |
 
 ---
 *Last updated: 2026-05-28 after initialization*
