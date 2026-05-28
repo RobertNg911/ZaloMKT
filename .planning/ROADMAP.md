@@ -10,7 +10,7 @@ ZaloMKT will be built in 7 phases, from Tauri desktop app foundation (scaffold, 
 
 ## Phases
 
-- [ ] **Phase 1: Foundation** - Tauri scaffold, SQLite database, internal auth, and Zalo OA OAuth connection
+- [x] **Phase 1: Foundation** - Tauri scaffold, SQLite database, internal auth, and Zalo OA OAuth connection
 - [ ] **Phase 2: Contact Import** - CSV/Excel import with phone validation, dedup, and blacklist
 - [ ] **Phase 3: Template Integration** - ZBS template fetching, parameter mapping, and preview
 - [ ] **Phase 4: Send Engine** - Campaign compose, queue-based send, and per-message status tracking
@@ -20,21 +20,21 @@ ZaloMKT will be built in 7 phases, from Tauri desktop app foundation (scaffold, 
 
 ## Phase Details
 
-### Phase 1: Foundation
+### Phase 1: Foundation ✅
 **Goal**: The Tauri desktop app scaffold is running with SQLite persistence, local user authentication, and Zalo OA OAuth token management — everything else depends on this.
 **Depends on**: Nothing (first phase)
 **Requirements**: AUTH-01, AUTH-02, AUTH-03, AUTH-04, AUTH-05, SYS-01, SYS-02, SYS-03
 **Success Criteria** (what must be TRUE):
-  1. User can launch the app, log in with local credentials, and see the main UI
-  2. User can connect a Zalo OA via OAuth authorization code flow from within the app
-  3. OA access token is encrypted at rest (OS-level via Tauri) and connection status (connected/expired/disconnected) is visible in the UI
-  4. User can manually refresh an expired access token; OAuth auto-refresh cron runs hourly to prevent token expiry
-  5. App minimizes to system tray and continues running background processes; SQLite database is initialized with all schema tables
-**Plans**: 2 plans (2 waves)
+   1. ✅ User can launch the app, log in with local credentials, and see the main UI
+   2. ✅ User can connect a Zalo OA via OAuth authorization code flow from within the app
+   3. ✅ OA access token is encrypted at rest (OS-level via Tauri) and connection status (connected/expired/disconnected) is visible in the UI
+   4. ✅ User can manually refresh an expired access token; OAuth auto-refresh cron runs hourly to prevent token expiry
+   5. ✅ App minimizes to system tray and continues running background processes; SQLite database is initialized with all schema tables
+**Plans**: 2 plans (2 waves) — both complete
 
 Plans:
 - [x] 01-foundation-01-PLAN.md — Tauri scaffold, SQLite schema, internal auth (Wave 1)
-- [ ] 01-foundation-02-PLAN.md — Zalo OA OAuth, system tray, token auto-refresh (Wave 2)
+- [x] 01-foundation-02-PLAN.md — Zalo OA OAuth, system tray, token auto-refresh (Wave 2)
 
 ### Phase 2: Contact Import
 **Goal**: Users can import phone numbers from CSV or Excel files with automatic validation, normalization, deduplication, and blacklist management — no Zalo API calls needed, purely local DB operations.
@@ -109,7 +109,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 1/2 | In progress | 2026-05-28 |
+| 1. Foundation | 2/2 | Complete | 2026-05-28 |
 | 2. Contact Import | 0/0 | Not started | - |
 | 3. Template Integration | 0/0 | Not started | - |
 | 4. Send Engine | 0/0 | Not started | - |

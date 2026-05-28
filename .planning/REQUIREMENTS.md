@@ -10,10 +10,10 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Authentication & OAuth
 
 - [x] **AUTH-01**: User can log in to the app with local credentials (session-based)
-- [ ] **AUTH-02**: User can connect Zalo OA via OAuth authorization code flow
-- [ ] **AUTH-03**: OA access token is stored encrypted (OS-level via Tauri)
-- [ ] **AUTH-04**: User can manually refresh OA access token
-- [ ] **AUTH-05**: App displays OA connection status (connected/expired/disconnected)
+- [x] **AUTH-02**: User can connect Zalo OA via OAuth authorization code flow
+- [x] **AUTH-03**: OA access token is stored encrypted (OS-level via Tauri)
+- [x] **AUTH-04**: User can manually refresh OA access token
+- [x] **AUTH-05**: App displays OA connection status (connected/expired/disconnected)
 
 ### Contact Management
 
@@ -59,8 +59,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### System
 
-- [ ] **SYS-01**: App minimizes to system tray, continues running background scheduling
-- [ ] **SYS-02**: OAuth auto-refresh runs hourly to prevent token expiry
+- [x] **SYS-01**: App minimizes to system tray, continues running background scheduling
+- [x] **SYS-02**: OAuth auto-refresh runs hourly to prevent token expiry
 - [x] **SYS-03**: App stores all data locally in SQLite database
 
 ## v2 Requirements
@@ -103,10 +103,10 @@ Explicitly excluded. Documented to prevent scope creep.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | AUTH-01 | Phase 1 | Complete |
-| AUTH-02 | Phase 1 | Pending |
-| AUTH-03 | Phase 1 | Pending |
-| AUTH-04 | Phase 1 | Pending |
-| AUTH-05 | Phase 1 | Pending |
+| AUTH-02 | Phase 1 | Complete |
+| AUTH-03 | Phase 1 | Complete |
+| AUTH-04 | Phase 1 | Complete |
+| AUTH-05 | Phase 1 | Complete |
 | CONT-01 | Phase 2 | Pending |
 | CONT-02 | Phase 2 | Pending |
 | CONT-03 | Phase 2 | Pending |
@@ -137,8 +137,8 @@ Explicitly excluded. Documented to prevent scope creep.
 | DASH-06 | Phase 5 | Pending |
 | DASH-07 | Phase 6 | Pending |
 | DASH-08 | Phase 6 | Pending |
-| SYS-01 | Phase 1 | Pending |
-| SYS-02 | Phase 1 | Pending |
+| SYS-01 | Phase 1 | Complete |
+| SYS-02 | Phase 1 | Complete |
 | SYS-03 | Phase 1 | Complete |
 
 **Coverage:**

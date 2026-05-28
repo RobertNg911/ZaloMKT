@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01-foundation-01-PLAN.md
-last_updated: "2026-05-28T14:41:57.298Z"
-last_activity: "2026-05-28 — Plan 01 executed: Tauri scaffold, SQLite schema, internal auth"
+stopped_at: Completed 01-foundation-02-PLAN.md
+last_updated: "2026-05-28T15:10:00.000Z"
+last_activity: "2026-05-28 — Plan 02 executed: Zalo OA OAuth flow, system tray, token refresh scheduler"
 progress:
   total_phases: 7
   completed_phases: 0
   total_plans: 2
-  completed_plans: 1
-  percent: 50
+  completed_plans: 2
+  percent: 100
 ---
 
 # Project State
@@ -26,31 +26,32 @@ See: .planning/PROJECT.md (updated 2026-05-28)
 ## Current Position
 
 Phase: 1 of 7 (Foundation)
-Plan: 1 of 2 in current phase (01 complete, 02 remaining)
-Status: In progress — Plan 01 (Foundation Scaffold) complete
-Last activity: 2026-05-28 — Plan 01 executed: Tauri scaffold, SQLite schema, internal auth
+Plan: 2 of 2 in current phase (01 complete, 02 complete)
+Status: Complete — Phase 1 (Foundation) done
+Last activity: 2026-05-28 — Plan 02 executed: Zalo OA OAuth flow, system tray, token refresh scheduler
 
-Progress: [====                ] 50% of phase plans
+Progress: [===============     ] 100% of phase plans
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
-- Average duration: 16 min
-- Total execution time: 16 min
+- Total plans completed: 2
+- Average duration: ~7.5h
+- Total execution time: ~15h
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 01-foundation | 2 | ~15h | ~7.5h |
 
 **Recent Trend:**
-- Last 5 plans: N/A
-- Trend: N/A
+- Last 5 plans: P01 (16 min, 3 tasks), P02 (14h 27m, 3 tasks)
+- Trend: P02 was significantly longer due to complex OAuth implementation
 
 *Updated after each plan completion*
 | Phase 01-foundation P01 | 16 | 3 tasks | 42 files |
+| Phase 01-foundation P02 | 14h 27m | 3 tasks | 23 files |
 
 ## Accumulated Context
 
@@ -69,6 +70,11 @@ Recent decisions affecting current work:
 - **Tailwind CSS v4 CSS-first**: No tailwind.config.js, @tailwindcss/vite plugin, CSS variables for theming.
 - **shadcn/ui copy-paste model**: Own component code, no framework lock-in.
 - [Phase 01]: Session-based auth (HashMap + Mutex) instead of JWT for single-user desktop app
+- [Phase 01 Plan 02]: AES-256-GCM encryption for Zalo OA token storage with OS keychain (keyring) + in-memory fallback
+- [Phase 01 Plan 02]: Embedded tiny_http callback server on localhost:9199 for OAuth redirect capture
+- [Phase 01 Plan 02]: State-based page routing (no React Router) for 2-page app
+- [Phase 01 Plan 02]: Minimize-to-close (prevent_close + hide) with system tray Show/DoubleClick restore
+- [Phase 01 Plan 02]: Scheduler hourly check with 30-min expiry threshold for token refresh
 
 ### Pending Todos
 
@@ -80,6 +86,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-28T14:41:50.950Z
-Stopped at: Completed 01-foundation-01-PLAN.md
+Last session: 2026-05-28T15:10:00.000Z
+Stopped at: Completed 01-foundation-02-PLAN.md
 Resume file: None
