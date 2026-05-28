@@ -66,6 +66,20 @@ pub async fn run_migrations(pool: &SqlitePool) -> Result<(), sqlx::Error> {
     Ok(())
 }
 
+/// Log a scheduler event to the scheduler_log table
+pub async fn log_scheduler_event_with_pool(
+    pool: &SqlitePool,
+    action: &str,
+    details: &str,
+) -> Result<(), sqlx::Error> {
+    sqlx::query("INSERT INTO scheduler_log (action, details) VALUES (?, ?)")
+        .bind(action)
+        .bind(details)
+        .execute(pool)
+        .await?;
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

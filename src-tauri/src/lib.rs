@@ -1,9 +1,14 @@
 mod db;
 mod auth;
 mod commands;
+mod zalo;
+mod scheduler;
+mod tray;
 
+use std::sync::Arc;
 use tauri::Manager;
 use auth::SessionManager;
+use zalo::oauth::OAuthManager;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -14,6 +19,7 @@ pub fn run() {
         .setup(|app| {
             let app_handle = app.handle().clone();
             let app_handle2 = app_handle.clone();
+            let app_handle3 = app_handle.clone();
 
             // Initialize database and run migrations
             tauri::async_runtime::block_on(async move {
@@ -43,12 +49,74 @@ pub fn run() {
             let session_manager = SessionManager::new();
             app.manage(session_manager);
 
+            // Initialize OAuth manager
+            tauri::async_runtime::block_on(async {
+                let pool = app_handle3.state::<sqlx::SqlitePool>();
+
+                let app_id = std::env::var("ZALO_APP_ID")
+                    .unwrap_or_else(|_| {
+                        log::warn!("ZALO_APP_ID not set. OAuth flow will fail until configured.");
+                        String::new()
+                    });
+                let secret_key = std::env::var("ZALO_SECRET_KEY")
+                    .unwrap_or_else(|_| {
+                        log::warn!("ZALO_SECRET_KEY not set. OAuth flow will fail until configured.");
+                        String::new()
+                    });
+
+                match OAuthManager::new(pool.inner().clone(), app_id, secret_key).await {
+                    Ok(manager) => {
+                        let manager = Arc::new(manager);
+                        app.manage(manager.clone());
+
+                        // Start the token refresh scheduler in background
+                        let scheduler_manager = manager.clone();
+                        tokio::spawn(async move {
+                            // Wait a moment for app to stabilize
+                            tokio::time::sleep(tokio::time::Duration::from_secs(5)).await;
+                            log::info!("Starting token refresh scheduler");
+                            scheduler::token_refresh::start_token_refresh_scheduler(scheduler_manager);
+                        });
+
+                        log::info!("OAuth manager initialized successfully");
+                    }
+                    Err(e) => {
+                        log::error!("Failed to initialize OAuth manager: {}", e);
+                    }
+                }
+            });
+
+            // Setup system tray
+            if let Err(e) = tray::setup_system_tray(app) {
+                log::error!("Failed to setup system tray: {}", e);
+            }
+
+            // Minimize to tray on window close
+            if let Some(window) = app.get_webview_window("main") {
+                let app_handle_tray = app.handle().clone();
+                window.on_window_event(move |event| {
+                    if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                        api.prevent_close();
+                        log::info!("Window close requested, minimizing to tray");
+
+                        // Get the window to hide it
+                        if let Some(w) = app_handle_tray.get_webview_window("main") {
+                            let _ = w.hide();
+                        }
+                    }
+                });
+            }
+
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
             commands::auth_commands::login,
             commands::auth_commands::logout,
             commands::auth_commands::get_current_user,
+            commands::zalo_commands::connect_oa,
+            commands::zalo_commands::get_oauth_status,
+            commands::zalo_commands::refresh_oauth_token,
+            commands::zalo_commands::disconnect_oa,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

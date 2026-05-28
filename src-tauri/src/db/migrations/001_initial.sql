@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS oa_credentials (
     refresh_token   TEXT NOT NULL,
     expires_at      INTEGER NOT NULL,
     oa_id           TEXT,
+    oa_name         TEXT,
     created_at      TEXT DEFAULT (datetime('now')),
     updated_at      TEXT DEFAULT (datetime('now'))
 );
