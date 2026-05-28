@@ -1,6 +1,8 @@
 use std::sync::Arc;
 use crate::zalo::oauth::OAuthManager;
 use crate::zalo::models::OAuthStatus;
+use serde::Serialize;
+use sqlx::SqlitePool;
 
 /// Connect OA: Open browser for Zalo authorization, start callback server, capture code, exchange for tokens
 #[tauri::command]
@@ -54,6 +56,41 @@ pub async fn disconnect_oa(
 ) -> Result<(), String> {
     log::info!("Disconnecting OA");
     oauth_manager.disconnect().await
+}
+
+/// Scheduler log entry returned to the frontend
+#[derive(Debug, Serialize)]
+pub struct SchedulerLogEntry {
+    pub id: i64,
+    pub action: String,
+    pub details: String,
+    pub created_at: String,
+}
+
+/// Get the last N scheduler log entries
+#[tauri::command]
+pub async fn get_scheduler_logs(
+    pool: tauri::State<'_, SqlitePool>,
+    limit: Option<i64>,
+) -> Result<Vec<SchedulerLogEntry>, String> {
+    let limit = limit.unwrap_or(5);
+    let rows = sqlx::query_as::<_, (i64, String, String, String)>(
+        "SELECT id, action, details, created_at FROM scheduler_log ORDER BY id DESC LIMIT ?",
+    )
+    .bind(limit)
+    .fetch_all(pool.inner())
+    .await
+    .map_err(|e| format!("Failed to fetch scheduler logs: {}", e))?;
+
+    Ok(rows
+        .into_iter()
+        .map(|(id, action, details, created_at)| SchedulerLogEntry {
+            id,
+            action,
+            details,
+            created_at,
+        })
+        .collect())
 }
 
 #[cfg(test)]

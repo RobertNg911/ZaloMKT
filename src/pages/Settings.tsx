@@ -1,4 +1,5 @@
 import OAuthStatus from "../components/OAuthStatus";
+import SchedulerLogView from "../components/SchedulerLogView";
 import type { UserInfo } from "../types/auth";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/card";
 
@@ -51,6 +52,20 @@ export default function Settings({ user }: SettingsProps) {
               <p className="font-medium">{user.id}</p>
             </div>
           </div>
+        </CardContent>
+      </Card>
+
+      {/* Scheduler Log */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Scheduler Log</CardTitle>
+          <CardDescription>
+            Background token auto-refresh activity log. The scheduler
+            checks token expiry every hour and refreshes if needed.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <SchedulerLogView />
         </CardContent>
       </Card>
 

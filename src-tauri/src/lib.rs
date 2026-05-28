@@ -117,6 +117,7 @@ pub fn run() {
             commands::zalo_commands::get_oauth_status,
             commands::zalo_commands::refresh_oauth_token,
             commands::zalo_commands::disconnect_oa,
+            commands::zalo_commands::get_scheduler_logs,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

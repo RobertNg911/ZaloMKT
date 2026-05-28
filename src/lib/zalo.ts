@@ -16,3 +16,14 @@ export async function refreshToken(): Promise<OAuthStatus> {
 export async function disconnectOA(): Promise<void> {
   return invoke<void>('disconnect_oa');
 }
+
+export interface SchedulerLogEntry {
+  id: number;
+  action: string;
+  details: string;
+  created_at: string;
+}
+
+export async function getSchedulerLogs(limit?: number): Promise<SchedulerLogEntry[]> {
+  return invoke<SchedulerLogEntry[]>('get_scheduler_logs', { limit: limit ?? 5 });
+}
