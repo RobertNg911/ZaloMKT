@@ -1,0 +1,151 @@
+# Requirements: ZaloMKT
+
+**Defined:** 2026-05-28
+**Core Value:** Send ZBS template messages to a phone number list reliably, track which messages were delivered, and manage campaigns without manual per-message work.
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Authentication & OAuth
+
+- [ ] **AUTH-01**: User can log in to the app with local credentials (session-based)
+- [ ] **AUTH-02**: User can connect Zalo OA via OAuth authorization code flow
+- [ ] **AUTH-03**: OA access token is stored encrypted (OS-level via Tauri)
+- [ ] **AUTH-04**: User can manually refresh OA access token
+- [ ] **AUTH-05**: App displays OA connection status (connected/expired/disconnected)
+
+### Contact Management
+
+- [ ] **CONT-01**: User can import phone numbers from CSV file with preview
+- [ ] **CONT-02**: User can import phone numbers from Excel (.xlsx) file with preview
+- [ ] **CONT-03**: Phone numbers are auto-normalized (84xxx/0xxx/+84xxx → standard format)
+- [ ] **CONT-04**: Duplicate phone numbers within a file are detected and flagged
+- [ ] **CONT-05**: Duplicate phone numbers against existing contacts are detected
+- [ ] **CONT-06**: User can manage a blacklist of excluded phone numbers
+- [ ] **CONT-07**: Blacklist is enforced before every send
+
+### Template Management
+
+- [ ] **TMPL-01**: App fetches and displays ZBS template list from Zalo API
+- [ ] **TMPL-02**: Each template shown with name, tag (transaction/CSKH/promotion), status, params
+- [ ] **TMPL-03**: User can map CSV columns to template parameters via visual UI
+- [ ] **TMPL-04**: User can preview template with sample data before sending
+
+### Campaign Management
+
+- [ ] **CAMP-01**: User can compose a campaign (name + template + contact list + params)
+- [ ] **CAMP-02**: App displays quota usage and cost estimate before sending
+- [ ] **CAMP-03**: User can send campaign immediately to selected contact list
+- [ ] **CAMP-04**: Campaign status is tracked (draft → sending → completed / partial / failed)
+- [ ] **CAMP-05**: Campaign history is listed with status, date, sent/failed counts
+- [ ] **CAMP-06**: Error messages from Zalo API are mapped to human-readable text
+- [ ] **CAMP-07**: User can schedule a campaign for future date/time (with timezone)
+- [ ] **CAMP-08**: Scheduling runs in background via system tray, even when app is minimized
+- [ ] **CAMP-09**: User can save a campaign as draft and resume later
+- [ ] **CAMP-10**: User can clone an existing campaign as a new draft
+- [ ] **CAMP-11**: User can resend failed messages from a campaign (preserving original params)
+
+### Dashboard & Monitoring
+
+- [ ] **DASH-01**: Dashboard shows total sent, failed, and delivered counts
+- [ ] **DASH-02**: Campaign list is filterable by status and date range
+- [ ] **DASH-03**: Delivery rate chart over time (via Recharts)
+- [ ] **DASH-04**: Remaining daily quota is displayed
+- [ ] **DASH-05**: Delivery webhooks from Zalo are received and processed
+- [ ] **DASH-06**: Webhook events update per-message delivery status (sent → delivered)
+- [ ] **DASH-07**: Delivery report can be exported as CSV
+- [ ] **DASH-08**: Quality/report rate indicator shown to warn before sending
+
+### System
+
+- [ ] **SYS-01**: App minimizes to system tray, continues running background scheduling
+- [ ] **SYS-02**: OAuth auto-refresh runs hourly to prevent token expiry
+- [ ] **SYS-03**: App stores all data locally in SQLite database
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Multi-User & Access Control
+
+- **ACL-01**: Role-based access (admin vs viewer vs sender)
+- **ACL-02**: Multiple local user accounts
+
+### Advanced Contact Management
+
+- **CONT-08**: Saved reusable contact lists
+- **CONT-09**: Merge/intersect contact lists
+- **CONT-10**: Phone number health check before send
+
+### Advanced Operations
+
+- **CAMP-12**: Pre-send dry run (estimate count, cost, quota impact without sending)
+- **CAMP-13**: Recurring campaigns (daily/weekly/monthly)
+
+## Out of Scope
+
+Explicitly excluded. Documented to prevent scope creep.
+
+| Feature | Reason |
+|---------|--------|
+| Multi-OA management | Single OA per app instance; multiple instances for multiple OAs |
+| Template creation/editing UI | Templates must be pre-approved via Zalo's interface |
+| Auto-retry on send failure | Manual "resend failed" only — prevents double-send and quota overuse |
+| Full CRM (profiles, tags, segments) | Scope creep; this is a campaign sending tool, source of truth remains in CRM |
+| Chatbot / auto-responder | One-way bulk send tool; separate tool for two-way communication |
+| Zalo personal account automation | Against Zalo ToS, high ban risk |
+| SMS/Email failover channel | Focus on Zalo reliability |
+| A/B testing | 1K/day scale too small for statistical significance |
+
+## Traceability
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| AUTH-01 | | Pending |
+| AUTH-02 | | Pending |
+| AUTH-03 | | Pending |
+| AUTH-04 | | Pending |
+| AUTH-05 | | Pending |
+| CONT-01 | | Pending |
+| CONT-02 | | Pending |
+| CONT-03 | | Pending |
+| CONT-04 | | Pending |
+| CONT-05 | | Pending |
+| CONT-06 | | Pending |
+| CONT-07 | | Pending |
+| TMPL-01 | | Pending |
+| TMPL-02 | | Pending |
+| TMPL-03 | | Pending |
+| TMPL-04 | | Pending |
+| CAMP-01 | | Pending |
+| CAMP-02 | | Pending |
+| CAMP-03 | | Pending |
+| CAMP-04 | | Pending |
+| CAMP-05 | | Pending |
+| CAMP-06 | | Pending |
+| CAMP-07 | | Pending |
+| CAMP-08 | | Pending |
+| CAMP-09 | | Pending |
+| CAMP-10 | | Pending |
+| CAMP-11 | | Pending |
+| DASH-01 | | Pending |
+| DASH-02 | | Pending |
+| DASH-03 | | Pending |
+| DASH-04 | | Pending |
+| DASH-05 | | Pending |
+| DASH-06 | | Pending |
+| DASH-07 | | Pending |
+| DASH-08 | | Pending |
+| SYS-01 | | Pending |
+| SYS-02 | | Pending |
+| SYS-03 | | Pending |
+
+**Coverage:**
+- v1 requirements: 33 total
+- Mapped to phases: 0
+- Unmapped: 33 ⚠️
+
+---
+*Requirements defined: 2026-05-28*
+*Last updated: 2026-05-28 after initial definition*
