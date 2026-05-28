@@ -10,9 +10,9 @@ See: .planning/PROJECT.md (updated 2026-05-28)
 ## Current Position
 
 Phase: 1 of 7 (Foundation)
-Plan: 0 of 0 in current phase
-Status: Ready to plan
-Last activity: 2026-05-28 — Roadmap created
+Plan: 0 of 2 in current phase
+Status: Planned — ready for execution
+Last activity: 2026-05-28 — Phase 1 plans created (01: Foundation Scaffold, 02: OAuth + System Tray)
 
 Progress: [                    ] 0%
 
