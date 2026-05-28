@@ -2,12 +2,14 @@ import { useState, useEffect } from "react";
 import { isAuthenticated, getUser, getToken, logout as authLogout } from "./lib/auth";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
-import Layout from "./components/Layout";
+import Settings from "./pages/Settings";
+import Layout, { type Page } from "./components/Layout";
 import type { UserInfo } from "./types/auth";
 
 function App() {
   const [user, setUser] = useState<UserInfo | null>(getUser());
   const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState<Page>("dashboard");
 
   useEffect(() => {
     // On mount, check if session is still valid
@@ -32,6 +34,7 @@ function App() {
 
   const handleLogin = (userInfo: UserInfo) => {
     setUser(userInfo);
+    setCurrentPage("dashboard");
   };
 
   const handleLogout = async () => {
@@ -51,9 +54,24 @@ function App() {
     return <Login onLogin={handleLogin} />;
   }
 
+  const renderPage = () => {
+    switch (currentPage) {
+      case "settings":
+        return <Settings user={user} />;
+      case "dashboard":
+      default:
+        return <Dashboard user={user} onNavigate={setCurrentPage} />;
+    }
+  };
+
   return (
-    <Layout user={user} onLogout={handleLogout}>
-      <Dashboard user={user} />
+    <Layout
+      user={user}
+      onLogout={handleLogout}
+      currentPage={currentPage}
+      onNavigate={(page) => setCurrentPage(page)}
+    >
+      {renderPage()}
     </Layout>
   );
 }

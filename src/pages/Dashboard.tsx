@@ -1,19 +1,48 @@
+import { useState, useEffect } from "react";
 import type { UserInfo } from "../types/auth";
+import type { OAuthStatus as OAuthStatusType } from "../types/zalo";
+import { getOAuthStatus } from "../lib/zalo";
+import { OAuthStatusBadge } from "../components/OAuthStatus";
+import { Settings } from "lucide-react";
+import type { Page } from "../components/Layout";
 
 interface DashboardProps {
   user: UserInfo;
+  onNavigate: (page: Page) => void;
 }
 
-export default function Dashboard({ user }: DashboardProps) {
+export default function Dashboard({ user, onNavigate }: DashboardProps) {
+  const [oauthStatus, setOAuthStatus] = useState<OAuthStatusType | null>(null);
+
+  useEffect(() => {
+    getOAuthStatus()
+      .then(setOAuthStatus)
+      .catch(() => setOAuthStatus(null));
+  }, []);
+
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">
-          Welcome, {user.username}
-        </h1>
-        <p className="text-muted-foreground">
-          ZaloMKT dashboard overview
-        </p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">
+            Welcome, {user.username}
+          </h1>
+          <p className="text-muted-foreground">
+            ZaloMKT dashboard overview
+          </p>
+        </div>
+        {/* OA connection status badge in top bar */}
+        <div className="flex items-center gap-2">
+          <span className="text-xs text-muted-foreground">Zalo OA:</span>
+          <OAuthStatusBadge status={oauthStatus} />
+          <button
+            onClick={() => onNavigate("settings")}
+            className="ml-1 text-muted-foreground hover:text-foreground transition-colors"
+            title="Manage OA connection"
+          >
+            <Settings className="h-4 w-4" />
+          </button>
+        </div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -53,7 +82,9 @@ export default function Dashboard({ user }: DashboardProps) {
         <div className="mt-2 space-y-1 text-sm text-muted-foreground">
           <p>Version: 0.1.0</p>
           <p>Database: SQLite (local)</p>
-          <p>Zalo OA: Not connected</p>
+          <p className="flex items-center gap-2">
+            Zalo OA: <OAuthStatusBadge status={oauthStatus} />
+          </p>
         </div>
       </div>
     </div>

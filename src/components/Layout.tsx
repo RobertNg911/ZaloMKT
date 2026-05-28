@@ -13,62 +13,58 @@ import { Button } from "./ui/button";
 import type { UserInfo } from "../types/auth";
 import { useState } from "react";
 
+export type Page = "dashboard" | "campaigns" | "contacts" | "templates" | "settings";
+
 interface LayoutProps {
   children: ReactNode;
   user: UserInfo;
   onLogout: () => void;
+  currentPage: Page;
+  onNavigate: (page: Page) => void;
 }
 
 interface NavItem {
   label: string;
   icon: ReactNode;
-  href: string;
-  active: boolean;
+  page: Page;
   disabled?: boolean;
   disabledTooltip?: string;
 }
 
-export default function Layout({ children, user, onLogout }: LayoutProps) {
+export default function Layout({ children, user, onLogout, currentPage, onNavigate }: LayoutProps) {
   const [collapsed, setCollapsed] = useState(false);
 
   const navItems: NavItem[] = [
     {
       label: "Dashboard",
       icon: <LayoutDashboard className="h-5 w-5" />,
-      href: "/",
-      active: true,
+      page: "dashboard",
     },
     {
       label: "Campaigns",
       icon: <Send className="h-5 w-5" />,
-      href: "#",
-      active: false,
+      page: "campaigns",
       disabled: true,
       disabledTooltip: "Coming in Phase 4",
     },
     {
       label: "Contacts",
       icon: <Users className="h-5 w-5" />,
-      href: "#",
-      active: false,
+      page: "contacts",
       disabled: true,
       disabledTooltip: "Coming in Phase 2",
     },
     {
       label: "Templates",
       icon: <FileText className="h-5 w-5" />,
-      href: "#",
-      active: false,
+      page: "templates",
       disabled: true,
       disabledTooltip: "Coming in Phase 3",
     },
     {
       label: "Settings",
       icon: <Settings className="h-5 w-5" />,
-      href: "#",
-      active: false,
-      disabled: true,
-      disabledTooltip: "Coming in Phase 6",
+      page: "settings",
     },
   ];
 
@@ -106,8 +102,9 @@ export default function Layout({ children, user, onLogout }: LayoutProps) {
               key={item.label}
               disabled={item.disabled}
               title={item.disabled ? item.disabledTooltip : item.label}
+              onClick={() => !item.disabled && onNavigate(item.page)}
               className={`flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors ${
-                item.active
+                currentPage === item.page
                   ? "bg-primary/10 text-primary font-medium"
                   : item.disabled
                     ? "text-muted-foreground/50 cursor-not-allowed"
