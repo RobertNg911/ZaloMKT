@@ -74,3 +74,85 @@ impl SessionManager {
         sessions.remove(token);
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_session_create_and_validate() {
+        let manager = SessionManager::new();
+        let token = manager.create_session(1, "admin".to_string(), "admin".to_string());
+
+        let session = manager.validate_session(&token);
+        assert!(session.is_some());
+        let session = session.unwrap();
+        assert_eq!(session.user_id, 1);
+        assert_eq!(session.username, "admin");
+        assert_eq!(session.role, "admin");
+    }
+
+    #[test]
+    fn test_session_invalidate() {
+        let manager = SessionManager::new();
+        let token = manager.create_session(1, "admin".to_string(), "admin".to_string());
+
+        manager.invalidate_session(&token);
+        let session = manager.validate_session(&token);
+        assert!(session.is_none());
+    }
+
+    #[test]
+    fn test_session_invalid_token() {
+        let manager = SessionManager::new();
+        let session = manager.validate_session("nonexistent-token");
+        assert!(session.is_none());
+    }
+
+    #[test]
+    fn test_multiple_sessions() {
+        let manager = SessionManager::new();
+        let token1 = manager.create_session(1, "admin".to_string(), "admin".to_string());
+        let token2 = manager.create_session(2, "user2".to_string(), "user".to_string());
+
+        let session1 = manager.validate_session(&token1).unwrap();
+        let session2 = manager.validate_session(&token2).unwrap();
+        assert_eq!(session1.user_id, 1);
+        assert_eq!(session2.user_id, 2);
+    }
+
+    #[test]
+    fn test_session_expiry() {
+        let manager = SessionManager::new();
+        let token = manager.create_session(1, "admin".to_string(), "admin".to_string());
+
+        // Simulate old last_activity (25 hours ago)
+        {
+            let mut sessions = manager.sessions.lock().unwrap();
+            if let Some(session) = sessions.get_mut(&token) {
+                session.last_activity = Utc::now() - chrono::Duration::hours(25);
+            }
+        }
+
+        // Should be expired now
+        let session = manager.validate_session(&token);
+        assert!(session.is_none());
+    }
+
+    #[test]
+    fn test_session_updates_last_activity() {
+        let manager = SessionManager::new();
+        let token = manager.create_session(1, "admin".to_string(), "admin".to_string());
+
+        // First access sets a last_activity
+        let session1 = manager.validate_session(&token).unwrap();
+        let first_activity = session1.last_activity;
+
+        // Wait a tiny bit and access again
+        std::thread::sleep(std::time::Duration::from_millis(10));
+        let session2 = manager.validate_session(&token).unwrap();
+        let second_activity = session2.last_activity;
+
+        assert!(second_activity > first_activity);
+    }
+}
