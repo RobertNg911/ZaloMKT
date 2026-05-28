@@ -102,49 +102,49 @@ Explicitly excluded. Documented to prevent scope creep.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 | | Pending |
-| AUTH-02 | | Pending |
-| AUTH-03 | | Pending |
-| AUTH-04 | | Pending |
-| AUTH-05 | | Pending |
-| CONT-01 | | Pending |
-| CONT-02 | | Pending |
-| CONT-03 | | Pending |
-| CONT-04 | | Pending |
-| CONT-05 | | Pending |
-| CONT-06 | | Pending |
-| CONT-07 | | Pending |
-| TMPL-01 | | Pending |
-| TMPL-02 | | Pending |
-| TMPL-03 | | Pending |
-| TMPL-04 | | Pending |
-| CAMP-01 | | Pending |
-| CAMP-02 | | Pending |
-| CAMP-03 | | Pending |
-| CAMP-04 | | Pending |
-| CAMP-05 | | Pending |
-| CAMP-06 | | Pending |
-| CAMP-07 | | Pending |
-| CAMP-08 | | Pending |
-| CAMP-09 | | Pending |
-| CAMP-10 | | Pending |
-| CAMP-11 | | Pending |
-| DASH-01 | | Pending |
-| DASH-02 | | Pending |
-| DASH-03 | | Pending |
-| DASH-04 | | Pending |
-| DASH-05 | | Pending |
-| DASH-06 | | Pending |
-| DASH-07 | | Pending |
-| DASH-08 | | Pending |
-| SYS-01 | | Pending |
-| SYS-02 | | Pending |
-| SYS-03 | | Pending |
+| AUTH-01 | Phase 1 | Pending |
+| AUTH-02 | Phase 1 | Pending |
+| AUTH-03 | Phase 1 | Pending |
+| AUTH-04 | Phase 1 | Pending |
+| AUTH-05 | Phase 1 | Pending |
+| CONT-01 | Phase 2 | Pending |
+| CONT-02 | Phase 2 | Pending |
+| CONT-03 | Phase 2 | Pending |
+| CONT-04 | Phase 2 | Pending |
+| CONT-05 | Phase 2 | Pending |
+| CONT-06 | Phase 2 | Pending |
+| CONT-07 | Phase 2 | Pending |
+| TMPL-01 | Phase 3 | Pending |
+| TMPL-02 | Phase 3 | Pending |
+| TMPL-03 | Phase 3 | Pending |
+| TMPL-04 | Phase 3 | Pending |
+| CAMP-01 | Phase 4 | Pending |
+| CAMP-02 | Phase 4 | Pending |
+| CAMP-03 | Phase 4 | Pending |
+| CAMP-04 | Phase 4 | Pending |
+| CAMP-05 | Phase 4 | Pending |
+| CAMP-06 | Phase 4 | Pending |
+| CAMP-07 | Phase 7 | Pending |
+| CAMP-08 | Phase 7 | Pending |
+| CAMP-09 | Phase 7 | Pending |
+| CAMP-10 | Phase 7 | Pending |
+| CAMP-11 | Phase 7 | Pending |
+| DASH-01 | Phase 6 | Pending |
+| DASH-02 | Phase 6 | Pending |
+| DASH-03 | Phase 6 | Pending |
+| DASH-04 | Phase 6 | Pending |
+| DASH-05 | Phase 5 | Pending |
+| DASH-06 | Phase 5 | Pending |
+| DASH-07 | Phase 6 | Pending |
+| DASH-08 | Phase 6 | Pending |
+| SYS-01 | Phase 1 | Pending |
+| SYS-02 | Phase 1 | Pending |
+| SYS-03 | Phase 1 | Pending |
 
 **Coverage:**
-- v1 requirements: 33 total
-- Mapped to phases: 0
-- Unmapped: 33 ⚠️
+- v1 requirements: 38 total
+- Mapped to phases: 38 ✓
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-05-28*
