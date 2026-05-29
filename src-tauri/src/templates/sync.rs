@@ -1,33 +1,120 @@
 use std::sync::Arc;
 use sqlx::SqlitePool;
 use crate::zalo::oauth::OAuthManager;
-use super::models::ZaloTemplateItem;
+use super::models::{ZaloTemplateItem, ZaloTemplateApiResponse};
 
 /// Fetch templates from the Zalo API using the OAuth manager's token
 pub async fn fetch_templates_from_zalo(
     oauth_manager: Arc<OAuthManager>,
 ) -> Result<Vec<ZaloTemplateItem>, String> {
-    // Stub: will fail tests until implemented
-    let _ = oauth_manager;
-    unimplemented!("fetch_templates_from_zalo not yet implemented")
+    let token = oauth_manager.ensure_valid_token().await?;
+
+    let client = reqwest::Client::new();
+    let response = client
+        .get("https://openapi.zalo.me/v3.0/oa/message/template")
+        .header("access_token", &token)
+        .send()
+        .await
+        .map_err(|e| format!("Failed to fetch templates: {}", e))?;
+
+    let status = response.status();
+    let body = response
+        .text()
+        .await
+        .map_err(|e| format!("Failed to read template response: {}", e))?;
+
+    // Check for token error (-201) and retry once (same pattern as api_client.rs)
+    if status.as_u16() == 401 || body.contains("-201") {
+        log::info!("Token rejected during template fetch, attempting refresh and retry");
+        let token = oauth_manager.ensure_valid_token().await?;
+
+        let response2 = client
+            .get("https://openapi.zalo.me/v3.0/oa/message/template")
+            .header("access_token", &token)
+            .send()
+            .await
+            .map_err(|e| format!("Failed to fetch templates on retry: {}", e))?;
+
+        let body2 = response2
+            .text()
+            .await
+            .map_err(|e| format!("Failed to read template retry response: {}", e))?;
+
+        return parse_template_response(&body2);
+    }
+
+    parse_template_response(&body)
 }
 
 /// Parse the Zalo API response into a list of template items
 fn parse_template_response(body: &str) -> Result<Vec<ZaloTemplateItem>, String> {
-    // Stub: will fail tests until implemented
-    let _ = body;
-    unimplemented!("parse_template_response not yet implemented")
+    let response: ZaloTemplateApiResponse = serde_json::from_str(body)
+        .map_err(|e| format!("Failed to parse template response: {} - body: {}", e, body))?;
+
+    match response.data {
+        Some(items) => Ok(items),
+        None => Err(format!(
+            "Template API error: {:?} - {:?}",
+            response.error, response.message
+        )),
+    }
 }
 
-/// Insert or update templates in the database from Zalo API items
+/// Insert or update templates in the database from Zalo API items.
+/// Uses INSERT OR IGNORE to skip existing templates (by zalo_template_id UNIQUE constraint).
+/// Returns the number of new templates inserted.
 pub async fn sync_templates_to_db(
     pool: &SqlitePool,
     items: Vec<ZaloTemplateItem>,
     synced_at: &str,
 ) -> Result<usize, String> {
-    // Stub: will fail tests until implemented
-    let _ = (pool, items, synced_at);
-    unimplemented!("sync_templates_to_db not yet implemented")
+    let mut count = 0usize;
+
+    for item in &items {
+        let template_id = item.template_id.as_deref().unwrap_or("");
+        let name = item.template_name.as_deref().unwrap_or("Unknown");
+        let tag = item.tag.as_deref();
+        let template_type = item.template_type.as_deref();
+        let preview_url = item.preview_url.as_deref();
+        let status = item.status.as_deref();
+
+        // Convert params to JSON string
+        let params_json = item.params.as_ref().map(|params| {
+            serde_json::to_string(params).unwrap_or_else(|_| "[]".to_string())
+        });
+
+        let is_uid = item.is_uid_template.unwrap_or(0);
+
+        let result = sqlx::query(
+            "INSERT OR IGNORE INTO templates (zalo_template_id, name, tag, template_type, params, preview_url, status, is_uid_template) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+        )
+        .bind(template_id)
+        .bind(name)
+        .bind(tag)
+        .bind(template_type)
+        .bind(&params_json)
+        .bind(preview_url)
+        .bind(status)
+        .bind(is_uid)
+        .execute(pool)
+        .await
+        .map_err(|e| format!("DB insert error: {}", e))?;
+
+        if result.rows_affected() > 0 {
+            count += 1;
+        }
+    }
+
+    // Update sync metadata
+    sqlx::query(
+        "INSERT OR REPLACE INTO sync_metadata (key, value, updated_at) VALUES ('templates_last_synced_at', ?, datetime('now'))"
+    )
+    .bind(synced_at)
+    .execute(pool)
+    .await
+    .map_err(|e| format!("Failed to update sync metadata: {}", e))?;
+
+    Ok(count)
 }
 
 #[cfg(test)]
@@ -124,6 +211,19 @@ mod tests {
 
             let count = sync_templates_to_db(&pool, items, "2026-01-15T10:00:00Z").await.unwrap();
             assert_eq!(count, 3, "Should have inserted 3 new templates");
+
+            // Verify rows in DB
+            let rows: Vec<(i64, String, String)> = sqlx::query_as(
+                "SELECT id, zalo_template_id, name FROM templates ORDER BY zalo_template_id"
+            )
+            .fetch_all(&pool)
+            .await
+            .unwrap();
+
+            assert_eq!(rows.len(), 3);
+            assert_eq!(rows[0].1, "TPL001");
+            assert_eq!(rows[1].1, "TPL002");
+            assert_eq!(rows[2].1, "TPL003");
         });
     }
 
@@ -151,8 +251,66 @@ mod tests {
             ];
 
             let count = sync_templates_to_db(&pool, items, "2026-01-15T10:00:00Z").await.unwrap();
-            // Only TPL002 should be new
+            // Only TPL002 should be new - TPL001 was ignored due to UNIQUE constraint
             assert_eq!(count, 1, "Should have inserted only 1 new template");
+
+            // Verify TPL001 was NOT updated (INSERT OR IGNORE keeps original)
+            let row: (String,) = sqlx::query_as(
+                "SELECT name FROM templates WHERE zalo_template_id = ?"
+            )
+            .bind("TPL001")
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+
+            assert_eq!(
+                row.0, "Existing Template",
+                "INSERT OR IGNORE should keep original name"
+            );
+        });
+    }
+
+    #[test]
+    fn test_sync_templates_to_db_handles_params_json() {
+        let rt = tokio::runtime::Runtime::new().unwrap();
+        rt.block_on(async {
+            let pool = db::init_db_in_memory().await.unwrap();
+            db::run_migrations(&pool).await.unwrap();
+
+            let item = ZaloTemplateItem {
+                template_id: Some("TPL001".to_string()),
+                template_name: Some("With Params".to_string()),
+                tag: Some("transaction".to_string()),
+                template_type: Some("text".to_string()),
+                params: Some(vec![
+                    super::super::models::ZaloTemplateParamResponse {
+                        name: Some("customer_name".to_string()),
+                        param_type: Some("string".to_string()),
+                        desc: Some("Tên khách hàng".to_string()),
+                        optional: Some(false),
+                    },
+                ]),
+                preview_url: Some("https://example.com/preview".to_string()),
+                status: Some("active".to_string()),
+                is_uid_template: Some(0),
+            };
+
+            let count = sync_templates_to_db(&pool, vec![item], "2026-01-15T10:00:00Z")
+                .await
+                .unwrap();
+            assert_eq!(count, 1);
+
+            // Verify params were stored as JSON
+            let row: (String,) = sqlx::query_as(
+                "SELECT params FROM templates WHERE zalo_template_id = ?"
+            )
+            .bind("TPL001")
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+
+            assert!(row.0.contains("customer_name"));
+            assert!(row.0.contains("Tên khách hàng"));
         });
     }
 
@@ -163,7 +321,9 @@ mod tests {
             let pool = db::init_db_in_memory().await.unwrap();
             db::run_migrations(&pool).await.unwrap();
 
-            let count = sync_templates_to_db(&pool, vec![], "2026-01-15T10:00:00Z").await.unwrap();
+            let count = sync_templates_to_db(&pool, vec![], "2026-01-15T10:00:00Z")
+                .await
+                .unwrap();
             assert_eq!(count, 0);
         });
     }

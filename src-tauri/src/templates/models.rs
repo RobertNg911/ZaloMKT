@@ -64,7 +64,7 @@ pub struct ZaloTemplateItem {
     pub is_uid_template: Option<i64>,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Serialize, Deserialize)]
 pub struct ZaloTemplateParamResponse {
     pub name: Option<String>,
     pub param_type: Option<String>,
