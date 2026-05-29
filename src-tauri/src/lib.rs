@@ -132,6 +132,11 @@ pub fn run() {
             commands::templates_commands::get_templates,
             commands::templates_commands::sync_templates,
             commands::templates_commands::get_contact_lists,
+            commands::campaigns_commands::compose_campaign,
+            commands::campaigns_commands::start_sending,
+            commands::campaigns_commands::get_campaign_status,
+            commands::campaigns_commands::get_campaign_list,
+            commands::campaigns_commands::get_quota_info,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
