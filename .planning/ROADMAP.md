@@ -105,7 +105,11 @@ Plans:
   4. Remaining daily quota is displayed prominently on the dashboard
   5. User can export per-recipient delivery report as CSV
   6. Quality/report rate indicator warns user before sending if yesterday's report rate exceeds threshold
-**Plans**: TBD
+**Plans**: 2 plans (2 waves)
+
+Plans:
+- [ ] 06-dashboard-monitoring-01-PLAN.md — Dashboard backend: SQL aggregation, CSV export, 7 Tauri commands (Wave 1)
+- [ ] 06-dashboard-monitoring-02-PLAN.md — Dashboard frontend: stat cards, Recharts line chart, filter bar, quality banner (Wave 2)
 
 ### Phase 7: Scheduling & Campaign Operations
 **Goal**: Users can schedule campaigns for future delivery, save draft campaigns, clone existing campaigns, and resend failed messages — the full campaign lifecycle beyond immediate send.
@@ -130,5 +134,5 @@ Plans:
 | 3. Template Integration | 2/2 | Complete    | 2026-05-29 |
 | 4. Send Engine | 2/2 | Complete    | 2026-05-29 |
 | 5. Webhook & Delivery Tracking | 1/2 | In Progress | - |
-| 6. Dashboard & Monitoring | 0/0 | Not started | - |
+| 6. Dashboard & Monitoring | 0/2 | Planned | - |
 | 7. Scheduling & Operations | 0/0 | Not started | - |
