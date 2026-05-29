@@ -44,8 +44,6 @@ export default function Layout({ children, user, onLogout, currentPage, onNaviga
       label: "Campaigns",
       icon: <Send className="h-5 w-5" />,
       page: "campaigns",
-      disabled: true,
-      disabledTooltip: "Coming in Phase 4",
     },
     {
       label: "Contacts",

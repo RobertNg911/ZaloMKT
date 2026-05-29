@@ -3,6 +3,7 @@ import { isAuthenticated, getUser, getToken, logout as authLogout } from "./lib/
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Contacts from "./pages/Contacts";
+import Campaigns from "./pages/Campaigns";
 import Templates from "./pages/Templates";
 import Settings from "./pages/Settings";
 import Layout, { type Page } from "./components/Layout";
@@ -64,6 +65,8 @@ function App() {
         return <Templates user={user} />;
       case "contacts":
         return <Contacts user={user} />;
+      case "campaigns":
+        return <Campaigns user={user} />;
       case "dashboard":
       default:
         return <Dashboard user={user} onNavigate={setCurrentPage} />;
