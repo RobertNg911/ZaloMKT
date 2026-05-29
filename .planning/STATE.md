@@ -2,16 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: completed
-stopped_at: Phase 5 context gathered
-last_updated: "2026-05-29T08:45:00.000Z"
-last_activity: "2026-05-29 — Phase 5 planned: Webhook server + Campaign detail UI (2 plans)"
+status: verifying
+stopped_at: Completed 05-webhook-delivery-tracking-01-PLAN.md
+last_updated: "2026-05-29T09:09:10.172Z"
+last_activity: "2026-05-29 — Phase 5 Plan 01 executed: Webhook backend (19 min, 3 tasks)"
 progress:
   total_phases: 7
   completed_phases: 4
-  planned_phases: 1
   total_plans: 10
-  completed_plans: 8
+  completed_plans: 9
   percent: 100
 ---
 
@@ -26,10 +25,11 @@ See: .planning/PROJECT.md (updated 2026-05-28)
 
 ## Current Position
 
-Phase: 5 of 7 (Webhook & Delivery Tracking) 📋 Planned
-Plans: 2 of 2 planned (Plan 01 - Backend, Plan 02 - Frontend)
-Status: Phase 5 planned — ready for execution
-Last activity: 2026-05-29 — Phase 5 planned: Webhook server backend + Campaign detail frontend
+Phase: 5 of 7 (Webhook & Delivery Tracking) 📋 In Progress
+Plans: 2 planned (Plan 01 - Backend ✅, Plan 02 - Frontend ⬜)
+Status: Phase 5 Plan 01 complete — Webhook backend with embedded HTTP server, MAC verification, idempotent event processing, campaign delivered_count tracking
+Next: Phase 5 Plan 02 - Delivery tracking frontend (CampaignDetail per-message table)
+Last activity: 2026-05-29 — Phase 5 Plan 01 executed: Webhook backend (19 min, 3 tasks)
 
 Progress: [====================] 100%
 
@@ -48,10 +48,10 @@ Progress: [====================] 100%
 | 02-contact-import | 2 | ~1m | ~0.5m |
 | 03-template-integration | 2 | 26 min | 13 min |
 | 04-send-engine | 2 | 54 min | 27 min |
-| 05-webhook-delivery-tracking | 2 | Planned | - |
+| 05-webhook-delivery-tracking | 1/2 | 19 min | - |
 
 **Recent Trend:**
-- Last plan: P04-02 (12 min, 2 tasks)
+- Last plan: P05-01 (19 min, 3 tasks)
 - Trend: Consistent shorter durations after foundation phase
 
 *Updated after each plan completion*
@@ -62,6 +62,8 @@ Progress: [====================] 100%
 | Phase 04-send-engine P01 | 42 min | 3 tasks | 8 files |
 | Phase 04-send-engine P02 | 12 min | 2 tasks | 8 files |
 | Phase 04-send-engine P02 | 12min | 2 tasks | 8 files |
+| Phase 05-webhook-delivery-tracking P01 | 19 min | 3 tasks | 11 files |
+| Phase 05-webhook-delivery-tracking P01 | 19 min | 3 tasks | 11 files |
 
 ## Accumulated Context
 
@@ -106,6 +108,11 @@ Recent decisions affecting current work:
 - [Phase 04 Plan 02]: Required param mapping enforced before compose
 - [Phase 04 Plan 02]: Send button disabled when outside time window (06:00-22:00 UTC+7)
 - [Phase 04-send-engine]: Campaign progress via 2s polling matching backend 200ms send delay
+- [Phase 05 Plan 01]: Embedded tiny_http webhook server on port 9200 (separate from OAuth 9199)
+- [Phase 05 Plan 01]: HMAC-SHA256 via hmac+sha2 crates (lighter than ring)
+- [Phase 05 Plan 01]: Idempotency via INSERT OR IGNORE + UNIQUE(event_name, msg_id) index
+- [Phase 05 Plan 01]: tokio runtime Handle for async sqlx from std::thread (block_on pattern)
+- [Phase 05 Plan 01]: Always return 200 even on errors (Zalo 5s timeout requirement)
 
 ### Pending Todos
 
@@ -117,6 +124,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-29T08:29:26.941Z
-Stopped at: Phase 5 context gathered
-Resume file: .planning/phases/05-webhook-delivery-tracking/05-CONTEXT.md
+Last session: 2026-05-29T09:09:10.168Z
+Stopped at: Completed 05-webhook-delivery-tracking-01-PLAN.md
+Resume file: None

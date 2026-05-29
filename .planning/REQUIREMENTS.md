@@ -52,8 +52,8 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **DASH-02**: Campaign list is filterable by status and date range
 - [ ] **DASH-03**: Delivery rate chart over time (via Recharts)
 - [ ] **DASH-04**: Remaining daily quota is displayed
-- [ ] **DASH-05**: Delivery webhooks from Zalo are received and processed
-- [ ] **DASH-06**: Webhook events update per-message delivery status (sent → delivered)
+- [x] **DASH-05**: Delivery webhooks from Zalo are received and processed
+- [x] **DASH-06**: Webhook events update per-message delivery status (sent → delivered)
 - [ ] **DASH-07**: Delivery report can be exported as CSV
 - [ ] **DASH-08**: Quality/report rate indicator shown to warn before sending
 
@@ -133,8 +133,8 @@ Explicitly excluded. Documented to prevent scope creep.
 | DASH-02 | Phase 6 | Pending |
 | DASH-03 | Phase 6 | Pending |
 | DASH-04 | Phase 6 | Pending |
-| DASH-05 | Phase 5 | Pending |
-| DASH-06 | Phase 5 | Pending |
+| DASH-05 | Phase 5 | Complete |
+| DASH-06 | Phase 5 | Complete |
 | DASH-07 | Phase 6 | Pending |
 | DASH-08 | Phase 6 | Pending |
 | SYS-01 | Phase 1 | Complete |

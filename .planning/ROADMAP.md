@@ -88,10 +88,10 @@ Plans:
 **Success Criteria** (what must be TRUE):
   1. Delivery events from Zalo are received and stored with idempotency — duplicate events do not double-count deliveries
   2. Per-message delivery status updates from "sent" to "delivered" with timestamp, visible in campaign detail view
-**Plans**: 2 plans (2 waves) — planned, ready to execute
+**Plans**: 2 plans (2 waves) — 1 complete, 1 remaining
 
 Plans:
-- [ ] 05-webhook-delivery-tracking-01-PLAN.md — Webhook backend: migration, MAC-verified persistent tiny_http server, idempotent event processing, campaign delivered_count updates, get_campaign_messages command (Wave 1)
+- [x] 05-webhook-delivery-tracking-01-PLAN.md — Webhook backend: migration, MAC-verified persistent tiny_http server, idempotent event processing, campaign delivered_count updates, get_campaign_messages command (Wave 1)
 - [ ] 05-webhook-delivery-tracking-02-PLAN.md — Delivery tracking frontend: CampaignDetail page with per-message status table (sortable/filterable), CampaignList delivered_count column, detail navigation (Wave 2)
 
 ### Phase 6: Dashboard & Monitoring
@@ -129,6 +129,6 @@ Plans:
 | 2. Contact Import | 2/2 | Complete | 2026-05-29 |
 | 3. Template Integration | 2/2 | Complete    | 2026-05-29 |
 | 4. Send Engine | 2/2 | Complete    | 2026-05-29 |
-| 5. Webhook & Delivery Tracking | 0/0 | Not started | - |
+| 5. Webhook & Delivery Tracking | 1/2 | In Progress | - |
 | 6. Dashboard & Monitoring | 0/0 | Not started | - |
 | 7. Scheduling & Operations | 0/0 | Not started | - |
