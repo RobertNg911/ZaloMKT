@@ -1,5 +1,5 @@
 import { invokeCommand } from "./api";
-import type { Campaign, CampaignComposeInput, QuotaInfo } from "../types/campaigns";
+import type { Campaign, CampaignComposeInput, QuotaInfo, MessageInfo } from "../types/campaigns";
 
 export async function composeCampaign(input: CampaignComposeInput): Promise<Campaign> {
   const token = (await import("./auth")).getToken();
@@ -24,4 +24,9 @@ export async function getCampaignList(): Promise<Campaign[]> {
 export async function getQuotaInfo(templateId: number, contactCount: number): Promise<QuotaInfo> {
   const token = (await import("./auth")).getToken();
   return invokeCommand<QuotaInfo>("get_quota_info", { token, template_id: templateId, contact_count: contactCount });
+}
+
+export async function getCampaignMessages(campaignId: number): Promise<MessageInfo[]> {
+  const token = (await import("./auth")).getToken();
+  return invokeCommand<MessageInfo[]>("get_campaign_messages", { token, campaign_id: campaignId });
 }

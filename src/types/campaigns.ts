@@ -10,10 +10,20 @@ export interface Campaign {
   total_contacts: number;
   sent_count: number;
   failed_count: number;
+  delivered_count: number;
   started_at: string | null;
   completed_at: string | null;
   created_at: string;
   updated_at: string;
+}
+
+export interface MessageInfo {
+  id: string;
+  phone: string;
+  status: 'queued' | 'sent' | 'delivered' | 'failed';
+  error_message: string | null;
+  sent_at: string | null;
+  delivered_at: string | null;
 }
 
 export interface CampaignComposeInput {
