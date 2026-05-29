@@ -128,6 +128,9 @@ pub fn run() {
             commands::contacts_commands::add_to_blacklist,
             commands::contacts_commands::remove_from_blacklist,
             commands::contacts_commands::import_blacklist_csv,
+            commands::templates_commands::get_templates,
+            commands::templates_commands::sync_templates,
+            commands::templates_commands::get_contact_lists,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
