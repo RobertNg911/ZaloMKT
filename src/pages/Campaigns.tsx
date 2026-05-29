@@ -7,11 +7,11 @@ import { CampaignList } from "../components/CampaignList";
 import { CampaignSendDialog } from "../components/CampaignSendDialog";
 import { Send, History, Loader2 } from "lucide-react";
 
-interface CampaignsProps { user: UserInfo; }
+interface CampaignsProps { user: UserInfo; onViewDetail?: (campaignId: number) => void; }
 
 type Tab = "compose" | "history";
 
-export default function Campaigns({ user: _user }: CampaignsProps) {
+export default function Campaigns({ user: _user, onViewDetail }: CampaignsProps) {
   const [activeTab, setActiveTab] = useState<Tab>("compose");
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
   const [loading, setLoading] = useState(true);
@@ -150,7 +150,7 @@ export default function Campaigns({ user: _user }: CampaignsProps) {
         loading ? (
           <div className="text-center text-muted-foreground py-12">Loading campaigns...</div>
         ) : (
-          <CampaignList campaigns={campaigns} onRefresh={refreshList} />
+          <CampaignList campaigns={campaigns} onRefresh={refreshList} onViewDetail={onViewDetail} />
         )
       )}
 

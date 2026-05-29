@@ -13,7 +13,7 @@ import { Button } from "./ui/button";
 import type { UserInfo } from "../types/auth";
 import { useState } from "react";
 
-export type Page = "dashboard" | "campaigns" | "contacts" | "templates" | "settings";
+export type Page = "dashboard" | "campaigns" | "contacts" | "templates" | "campaign_detail" | "settings";
 
 interface LayoutProps {
   children: ReactNode;

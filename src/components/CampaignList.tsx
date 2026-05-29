@@ -5,6 +5,7 @@ import { RefreshCw, Send, CheckCircle, AlertTriangle, XCircle, Clock } from "luc
 interface CampaignListProps {
   campaigns: Campaign[];
   onRefresh: () => void;
+  onViewDetail?: (campaignId: number) => void;
 }
 
 // Status badge config
@@ -39,7 +40,7 @@ function formatDate(dateStr: string | null): string {
   }
 }
 
-export function CampaignList({ campaigns, onRefresh }: CampaignListProps) {
+export function CampaignList({ campaigns, onRefresh, onViewDetail }: CampaignListProps) {
   const [sortField, setSortField] = useState<"created_at" | "name" | "status">("created_at");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
 
@@ -113,6 +114,9 @@ export function CampaignList({ campaigns, onRefresh }: CampaignListProps) {
               <th className="text-left px-4 py-3 font-medium text-xs text-muted-foreground uppercase tracking-wider">
                 Sent / Failed
               </th>
+              <th className="text-left px-4 py-3 font-medium text-xs text-muted-foreground uppercase tracking-wider">
+                Delivered
+              </th>
               <SortHeader field="created_at">Created</SortHeader>
               <th className="text-left px-4 py-3 font-medium text-xs text-muted-foreground uppercase tracking-wider">
                 Completed
@@ -123,7 +127,12 @@ export function CampaignList({ campaigns, onRefresh }: CampaignListProps) {
             {sorted.map(campaign => (
               <tr key={campaign.id} className="hover:bg-muted/30 transition-colors">
                 <td className="px-4 py-3">
-                  <div className="font-medium">{campaign.name}</div>
+                  <button
+                    onClick={() => onViewDetail?.(campaign.id)}
+                    className="font-medium text-left hover:text-primary transition-colors"
+                  >
+                    {campaign.name}
+                  </button>
                   <div className="text-xs text-muted-foreground">{campaign.template_name}</div>
                 </td>
                 <td className="px-4 py-3">
@@ -138,6 +147,12 @@ export function CampaignList({ campaigns, onRefresh }: CampaignListProps) {
                     <span className="text-muted-foreground">/</span>
                     <span className="text-red-600 font-medium">{campaign.failed_count}</span>
                   </div>
+                </td>
+                <td className="px-4 py-3">
+                  <span className="text-green-600 font-medium">{campaign.delivered_count ?? 0}</span>
+                  <span className="text-muted-foreground text-xs ml-1">
+                    / {campaign.sent_count}
+                  </span>
                 </td>
                 <td className="px-4 py-3 text-muted-foreground text-xs">
                   {formatDate(campaign.created_at)}

@@ -6,6 +6,7 @@ import Contacts from "./pages/Contacts";
 import Campaigns from "./pages/Campaigns";
 import Templates from "./pages/Templates";
 import Settings from "./pages/Settings";
+import CampaignDetail from "./pages/CampaignDetail";
 import Layout, { type Page } from "./components/Layout";
 import type { UserInfo } from "./types/auth";
 
@@ -13,6 +14,7 @@ function App() {
   const [user, setUser] = useState<UserInfo | null>(getUser());
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState<Page>("dashboard");
+  const [detailCampaignId, setDetailCampaignId] = useState<number | null>(null);
 
   useEffect(() => {
     // On mount, check if session is still valid
@@ -66,7 +68,16 @@ function App() {
       case "contacts":
         return <Contacts user={user} />;
       case "campaigns":
-        return <Campaigns user={user} />;
+        return <Campaigns user={user} onViewDetail={(id) => { setDetailCampaignId(id); setCurrentPage("campaign_detail"); }} />;
+      case "campaign_detail":
+        return detailCampaignId ? (
+          <CampaignDetail
+            campaignId={detailCampaignId}
+            onBack={() => { setCurrentPage("campaigns"); setDetailCampaignId(null); }}
+          />
+        ) : (
+          <Campaigns user={user} onViewDetail={(id) => { setDetailCampaignId(id); setCurrentPage("campaign_detail"); }} />
+        );
       case "dashboard":
       default:
         return <Dashboard user={user} onNavigate={setCurrentPage} />;
