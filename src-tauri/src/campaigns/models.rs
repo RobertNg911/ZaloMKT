@@ -1,0 +1,93 @@
+use serde::{Deserialize, Serialize};
+
+/// DB row + frontend type for a campaign
+#[derive(Debug, Clone, Serialize, Deserialize, sqlx::FromRow)]
+pub struct Campaign {
+    pub id: i64,
+    pub name: String,
+    pub status: String,          // draft, sending, completed, partial, failed
+    pub template_id: Option<i64>,
+    pub template_name: Option<String>,  // joined from templates table
+    pub contact_list_name: Option<String>, // display-only from compose input
+    pub total_contacts: i64,
+    pub sent_count: i64,
+    pub failed_count: i64,
+    pub started_at: Option<String>,
+    pub completed_at: Option<String>,
+    pub created_at: String,
+    pub updated_at: String,
+}
+
+/// Input for composing a new campaign
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CampaignComposeInput {
+    pub name: String,
+    pub template_id: i64,
+    pub contact_list_date: String,  // DATE(created_at) grouping key
+    pub param_mapping: Vec<ParamMapping>,
+}
+
+/// One parameter mapping entry (param_name -> column_name)
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ParamMapping {
+    pub param_name: String,
+    pub column_name: String,
+}
+
+/// Quota + cost estimate returned before sending
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct QuotaInfo {
+    pub daily_quota: i64,
+    pub remaining: Option<i64>,
+    pub estimated_cost: i64,
+    pub within_time_window: bool,   // true if 06:00-22:00 UTC+7
+}
+
+/// Result returned to frontend after campaign composes
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ComposeResult {
+    pub campaign: Campaign,
+    pub quota_info: QuotaInfo,
+}
+
+/// Per-contact data enriched for send (joined from contacts table)
+#[derive(Debug, Clone)]
+pub struct ContactWithData {
+    pub campaign_contact_id: i64,
+    pub contact_id: i64,
+    pub phone: String,
+    pub name: Option<String>,
+    pub custom_fields: Option<String>,  // JSON object of extra columns
+}
+
+/// Zalo POST send API response
+#[derive(Debug, Deserialize)]
+pub struct ZaloSendResponse {
+    pub error: Option<i64>,
+    pub message: Option<String>,
+    pub data: Option<ZaloSendData>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct ZaloSendData {
+    pub msg_id: Option<String>,
+    pub sent_time: Option<String>,
+    pub quota: Option<ZaloQuota>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct ZaloQuota {
+    #[serde(alias = "dailyQuota")]
+    pub daily_quota: Option<String>,
+    #[serde(alias = "remainingQuota")]
+    pub remaining_quota: Option<String>,
+}
+
+/// Aggregate result returned after campaign send completes
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CampaignResult {
+    pub campaign_id: i64,
+    pub total: i64,
+    pub sent: i64,
+    pub failed: i64,
+}

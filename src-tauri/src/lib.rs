@@ -3,6 +3,7 @@ mod auth;
 mod commands;
 mod contacts;
 mod templates;
+mod campaigns;
 mod zalo;
 mod scheduler;
 mod tray;
