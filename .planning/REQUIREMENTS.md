@@ -34,12 +34,12 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Campaign Management
 
-- [ ] **CAMP-01**: User can compose a campaign (name + template + contact list + params)
-- [ ] **CAMP-02**: App displays quota usage and cost estimate before sending
-- [ ] **CAMP-03**: User can send campaign immediately to selected contact list
-- [ ] **CAMP-04**: Campaign status is tracked (draft → sending → completed / partial / failed)
-- [ ] **CAMP-05**: Campaign history is listed with status, date, sent/failed counts
-- [ ] **CAMP-06**: Error messages from Zalo API are mapped to human-readable text
+- [x] **CAMP-01**: User can compose a campaign (name + template + contact list + params)
+- [x] **CAMP-02**: App displays quota usage and cost estimate before sending
+- [x] **CAMP-03**: User can send campaign immediately to selected contact list
+- [x] **CAMP-04**: Campaign status is tracked (draft → sending → completed / partial / failed)
+- [x] **CAMP-05**: Campaign history is listed with status, date, sent/failed counts
+- [x] **CAMP-06**: Error messages from Zalo API are mapped to human-readable text
 - [ ] **CAMP-07**: User can schedule a campaign for future date/time (with timezone)
 - [ ] **CAMP-08**: Scheduling runs in background via system tray, even when app is minimized
 - [ ] **CAMP-09**: User can save a campaign as draft and resume later
@@ -118,12 +118,12 @@ Explicitly excluded. Documented to prevent scope creep.
 | TMPL-02 | Phase 3 | Complete |
 | TMPL-03 | Phase 3 | Complete |
 | TMPL-04 | Phase 3 | Complete |
-| CAMP-01 | Phase 4 | Pending |
-| CAMP-02 | Phase 4 | Pending |
-| CAMP-03 | Phase 4 | Pending |
-| CAMP-04 | Phase 4 | Pending |
-| CAMP-05 | Phase 4 | Pending |
-| CAMP-06 | Phase 4 | Pending |
+| CAMP-01 | Phase 4 | Complete |
+| CAMP-02 | Phase 4 | Complete |
+| CAMP-03 | Phase 4 | Complete |
+| CAMP-04 | Phase 4 | Complete |
+| CAMP-05 | Phase 4 | Complete |
+| CAMP-06 | Phase 4 | Complete |
 | CAMP-07 | Phase 7 | Pending |
 | CAMP-08 | Phase 7 | Pending |
 | CAMP-09 | Phase 7 | Pending |
