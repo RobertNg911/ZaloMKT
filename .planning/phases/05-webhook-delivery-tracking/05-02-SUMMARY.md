@@ -65,7 +65,7 @@ Each task was committed atomically:
 2. **task 2: Create CampaignDetail page with MessageStatusTable** - `c904d8d` (feat)
 3. **task 3: Wire CampaignDetail into app routing and update CampaignList** - `c1c9cde` (feat)
 
-**Plan metadata:** *(pending)*
+**Plan metadata:** `bedefd1` (docs: complete plan)
 
 ## Files Created/Modified
 
