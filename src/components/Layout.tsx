@@ -51,15 +51,11 @@ export default function Layout({ children, user, onLogout, currentPage, onNaviga
       label: "Contacts",
       icon: <Users className="h-5 w-5" />,
       page: "contacts",
-      disabled: true,
-      disabledTooltip: "Coming in Phase 2",
     },
     {
       label: "Templates",
       icon: <FileText className="h-5 w-5" />,
       page: "templates",
-      disabled: true,
-      disabledTooltip: "Coming in Phase 3",
     },
     {
       label: "Settings",

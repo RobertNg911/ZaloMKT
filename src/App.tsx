@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { isAuthenticated, getUser, getToken, logout as authLogout } from "./lib/auth";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
+import Contacts from "./pages/Contacts";
+import Templates from "./pages/Templates";
 import Settings from "./pages/Settings";
 import Layout, { type Page } from "./components/Layout";
 import type { UserInfo } from "./types/auth";
@@ -58,6 +60,10 @@ function App() {
     switch (currentPage) {
       case "settings":
         return <Settings user={user} />;
+      case "templates":
+        return <Templates user={user} />;
+      case "contacts":
+        return <Contacts user={user} />;
       case "dashboard":
       default:
         return <Dashboard user={user} onNavigate={setCurrentPage} />;
