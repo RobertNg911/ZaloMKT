@@ -108,7 +108,7 @@ async fn get_campaign_by_id(pool: &SqlitePool, campaign_id: i64) -> Result<Campa
         "SELECT c.id, c.name, c.status, c.template_id, 
                 COALESCE(t.name, '') as template_name,
                 '' as contact_list_name,
-                c.total_contacts, c.sent_count, c.failed_count,
+                c.total_contacts, c.sent_count, c.failed_count, c.delivered_count,
                 c.started_at, c.completed_at, c.created_at, c.updated_at
          FROM campaigns c
          LEFT JOIN templates t ON c.template_id = t.id
@@ -129,7 +129,7 @@ pub async fn get_campaign_list(pool: &SqlitePool) -> Result<Vec<Campaign>, Strin
         "SELECT c.id, c.name, c.status, c.template_id,
                 COALESCE(t.name, '') as template_name,
                 '' as contact_list_name,
-                c.total_contacts, c.sent_count, c.failed_count,
+                c.total_contacts, c.sent_count, c.failed_count, c.delivered_count,
                 c.started_at, c.completed_at, c.created_at, c.updated_at
          FROM campaigns c
          LEFT JOIN templates t ON c.template_id = t.id
@@ -227,6 +227,25 @@ async fn get_quota_info_internal_with_oa(
         estimated_cost: contact_count,
         within_time_window: is_within_time_window(),
     })
+}
+
+/// Get per-message delivery status for a campaign
+pub async fn get_campaign_messages(
+    pool: &SqlitePool,
+    campaign_id: i64,
+) -> Result<Vec<crate::webhook::models::MessageInfo>, String> {
+    let messages: Vec<crate::webhook::models::MessageInfo> = sqlx::query_as(
+        "SELECT id, phone, status, error_message, sent_at, delivered_at
+         FROM messages
+         WHERE campaign_id = ?
+         ORDER BY id"
+    )
+    .bind(campaign_id)
+    .fetch_all(pool)
+    .await
+    .map_err(|e| format!("DB error: {}", e))?;
+
+    Ok(messages)
 }
 
 /// Check if current time (UTC+7) is within allowed send window (06:00-22:00)

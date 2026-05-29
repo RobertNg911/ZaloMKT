@@ -4,6 +4,7 @@ mod commands;
 mod contacts;
 mod templates;
 mod campaigns;
+mod webhook;
 mod zalo;
 mod scheduler;
 mod tray;
@@ -24,6 +25,7 @@ pub fn run() {
             let app_handle = app.handle().clone();
             let app_handle2 = app_handle.clone();
             let app_handle3 = app_handle.clone();
+            let app_handle4 = app.handle().clone();
 
             // Initialize database and run migrations
             tauri::async_runtime::block_on(async move {
@@ -90,6 +92,15 @@ pub fn run() {
                 }
             });
 
+            // Start the webhook server in background
+            let webhook_pool = app_handle4.state::<sqlx::SqlitePool>();
+            let webhook_pool = webhook_pool.inner().clone();
+            std::thread::spawn(move || {
+                // Small delay so the app fully initializes
+                std::thread::sleep(std::time::Duration::from_secs(2));
+                webhook::server::start_webhook_server(webhook_pool);
+            });
+
             // Setup system tray
             if let Err(e) = tray::setup_system_tray(app) {
                 log::error!("Failed to setup system tray: {}", e);
@@ -132,6 +143,9 @@ pub fn run() {
             commands::templates_commands::get_templates,
             commands::templates_commands::sync_templates,
             commands::templates_commands::get_contact_lists,
+            commands::webhook_commands::start_webhook_server,
+            commands::webhook_commands::get_webhook_events,
+            commands::webhook_commands::get_campaign_messages,
             commands::campaigns_commands::compose_campaign,
             commands::campaigns_commands::start_sending,
             commands::campaigns_commands::get_campaign_status,

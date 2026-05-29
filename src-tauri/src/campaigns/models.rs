@@ -12,6 +12,7 @@ pub struct Campaign {
     pub total_contacts: i64,
     pub sent_count: i64,
     pub failed_count: i64,
+    pub delivered_count: i64,
     pub started_at: Option<String>,
     pub completed_at: Option<String>,
     pub created_at: String,

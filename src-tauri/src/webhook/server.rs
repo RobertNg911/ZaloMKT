@@ -97,7 +97,7 @@ fn handle_request(
     // MAC verification
     if !secret_key.is_empty() {
         let signature_header = request.headers().iter()
-            .find(|h| h.field.as_str().eq_ignore_ascii_case("x-zevent-signature"))
+            .find(|h| h.field.as_str().to_string().to_lowercase() == "x-zevent-signature")
             .map(|h| h.value.as_str().to_string());
 
         match signature_header {
