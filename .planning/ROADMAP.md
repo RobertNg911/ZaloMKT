@@ -13,7 +13,7 @@ ZaloMKT will be built in 7 phases, from Tauri desktop app foundation (scaffold, 
 - [x] **Phase 1: Foundation** - Tauri scaffold, SQLite database, internal auth, and Zalo OA OAuth connection
 - [x] **Phase 2: Contact Import** - CSV/Excel import with phone validation, dedup, and blacklist
 - [x] **Phase 3: Template Integration** - ZBS template fetching, parameter mapping, and preview
-- [ ] **Phase 4: Send Engine** - Campaign compose, queue-based send, and per-message status tracking
+- [x] **Phase 4: Send Engine** - Campaign compose, queue-based send, and per-message status tracking
 - [ ] **Phase 5: Webhook & Delivery Tracking** - Delivery event processing and per-message status updates
 - [ ] **Phase 6: Dashboard & Monitoring** - Charts, quota display, quality indicators, and report export
 - [ ] **Phase 7: Scheduling & Campaign Operations** - Time-based scheduling, drafts, cloning, and resend
@@ -65,21 +65,21 @@ Plans:
 - [x] 03-template-integration-01-PLAN.md — Rust backend: template sync from Zalo API, DB storage, Tauri commands (Wave 1)
 - [x] 03-template-integration-02-PLAN.md — React frontend: Templates page, expandable table, drag-drop mapping, live preview (Wave 2)
 
-### Phase 4: Send Engine 🔄
+### Phase 4: Send Engine ✅
 **Goal**: Users can compose and execute campaigns, sending ZBS template messages to a contact list with queue-based reliability, campaign state machine tracking, and clear human-readable error feedback.
 **Depends on**: Phase 2 (contacts) + Phase 3 (templates)
 **Requirements**: CAMP-01, CAMP-02, CAMP-03, CAMP-04, CAMP-05, CAMP-06
 **Success Criteria** (what must be TRUE):
-   1. User can create a campaign (name + template + contact list + parameter mapping) via a compose form
-   2. User sees remaining daily quota and estimated cost before confirming the send
-   3. User can send a campaign immediately; campaign status transitions visibly through draft → sending → completed/partial/failed
-   4. User can view campaign history list with status, date, and sent/failed counts per campaign
-   5. Zalo API error codes are mapped to human-readable messages when a send fails
-**Plans**: 2 plans (2 waves) — 1 complete, 1 remaining
+    1. ✅ User can create a campaign (name + template + contact list + parameter mapping) via a compose form
+    2. ✅ User sees remaining daily quota and estimated cost before confirming the send
+    3. ✅ User can send a campaign immediately; campaign status transitions visibly through draft → sending → completed/partial/failed
+    4. ✅ User can view campaign history list with status, date, and sent/failed counts per campaign
+    5. ✅ Zalo API error codes are mapped to human-readable messages when a send fails
+**Plans**: 2 plans (2 waves) — both complete
 
 Plans:
 - [x] 04-send-engine-01-PLAN.md — Rust backend: campaigns module, send queue, error codes, Tauri commands (Wave 1)
-- [ ] 04-send-engine-02-PLAN.md — React frontend: Campaigns page, composer, history, send dialog (Wave 2)
+- [x] 04-send-engine-02-PLAN.md — React frontend: Campaigns page, composer, history, send dialog (Wave 2)
 
 ### Phase 5: Webhook & Delivery Tracking
 **Goal**: Delivery confirmation events from Zalo are received (via embedded HTTP server or polling mechanism) and per-message status updates from "sent" to "delivered" with timestamps.
@@ -124,7 +124,7 @@ Plans:
 | 1. Foundation | 2/2 | Complete | 2026-05-28 |
 | 2. Contact Import | 2/2 | Complete | 2026-05-29 |
 | 3. Template Integration | 2/2 | Complete    | 2026-05-29 |
-| 4. Send Engine | 1/2 | In progress | - |
+| 4. Send Engine | 2/2 | Complete | 2026-05-29 |
 | 5. Webhook & Delivery Tracking | 0/0 | Not started | - |
 | 6. Dashboard & Monitoring | 0/0 | Not started | - |
 | 7. Scheduling & Operations | 0/0 | Not started | - |
