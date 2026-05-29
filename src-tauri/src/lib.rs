@@ -4,6 +4,7 @@ mod commands;
 mod contacts;
 mod templates;
 mod campaigns;
+mod dashboard;
 mod webhook;
 mod zalo;
 mod scheduler;
