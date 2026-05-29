@@ -27,8 +27,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Template Management
 
-- [ ] **TMPL-01**: App fetches and displays ZBS template list from Zalo API
-- [ ] **TMPL-02**: Each template shown with name, tag (transaction/CSKH/promotion), status, params
+- [x] **TMPL-01**: App fetches and displays ZBS template list from Zalo API
+- [x] **TMPL-02**: Each template shown with name, tag (transaction/CSKH/promotion), status, params
 - [ ] **TMPL-03**: User can map CSV columns to template parameters via visual UI
 - [ ] **TMPL-04**: User can preview template with sample data before sending
 
@@ -114,8 +114,8 @@ Explicitly excluded. Documented to prevent scope creep.
 | CONT-05 | Phase 2 | Pending |
 | CONT-06 | Phase 2 | Pending |
 | CONT-07 | Phase 2 | Pending |
-| TMPL-01 | Phase 3 | Pending |
-| TMPL-02 | Phase 3 | Pending |
+| TMPL-01 | Phase 3 | Complete |
+| TMPL-02 | Phase 3 | Complete |
 | TMPL-03 | Phase 3 | Pending |
 | TMPL-04 | Phase 3 | Pending |
 | CAMP-01 | Phase 4 | Pending |

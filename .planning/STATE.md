@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: planning
-stopped_at: Phase 2 plans created
-last_updated: "2026-05-29T06:00:00.000Z"
-last_activity: "2026-05-29 — Phase 2 planned: Contact Import (2 plans, 2 waves)"
+status: verifying
+stopped_at: Phase 3 context gathered
+last_updated: "2026-05-29T07:04:00.000Z"
+last_activity: "2026-05-29 — Phase 3 executed: Template sync module (Plan 01)"
 progress:
   total_phases: 7
-  completed_phases: 1
-  total_plans: 4
-  completed_plans: 2
-  percent: 50
+  completed_phases: 2
+  total_plans: 5
+  completed_plans: 5
+  percent: 71
 ---
 
 # Project State
@@ -21,22 +21,22 @@ progress:
 See: .planning/PROJECT.md (updated 2026-05-28)
 
 **Core value:** Send ZBS template messages to a phone number list reliably, track which messages were delivered, and manage campaigns without manual per-message work.
-**Current focus:** Phase 2: Contact Import
+**Current focus:** Phase 3: Template Integration
 
 ## Current Position
 
-Phase: 2 of 7 (Contact Import)
-Plans: 2 planned, 0 executed (01 planned, 02 planned)
-Status: Planning — Plans created, ready to execute
-Last activity: 2026-05-29 — Phase 2 plans created: Contact Import backend + frontend
+Phase: 3 of 7 (Template Integration) 🔄 In Progress
+Plans: 1 of 2 executed (Plan 01 complete - Rust backend)
+Status: Plan 01 complete — Template sync module, Tauri commands, and tests
+Last activity: 2026-05-29 — Phase 3 executed: Template sync module (Plan 01)
 
-Progress: [===============     ] 0% executed (2 plans created)
+Progress: [==============>      ] 71%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: ~7.5h
+- Total plans completed: 4
+- Average duration: ~3.75h
 - Total execution time: ~15h
 
 **By Phase:**
@@ -44,7 +44,8 @@ Progress: [===============     ] 0% executed (2 plans created)
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 2 | ~15h | ~7.5h |
-| 02-contact-import | 2 | — | — |
+| 02-contact-import | 2 | ~1m | ~0.5m |
+| 03-template-integration | 1 | 24 min | 24 min |
 
 **Recent Trend:**
 - Last 5 plans: P01 (16 min, 3 tasks), P02 (14h 27m, 3 tasks)
@@ -53,6 +54,7 @@ Progress: [===============     ] 0% executed (2 plans created)
 *Updated after each plan completion*
 | Phase 01-foundation P01 | 16 | 3 tasks | 42 files |
 | Phase 01-foundation P02 | 14h 27m | 3 tasks | 23 files |
+| Phase 03-template-integration P01 | 24 min | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -76,6 +78,16 @@ Recent decisions affecting current work:
 - [Phase 01 Plan 02]: State-based page routing (no React Router) for 2-page app
 - [Phase 01 Plan 02]: Minimize-to-close (prevent_close + hide) with system tray Show/DoubleClick restore
 - [Phase 01 Plan 02]: Scheduler hourly check with 30-min expiry threshold for token refresh
+- [Phase 02 Plan 01]: csv + calamine crates for CSV/Excel parsing (pure Rust, no native deps)
+- [Phase 02 Plan 01]: Phone normalization strips non-digits, 0xxx → 84xxx, +84xxx → 84xxx, validates 11-12 digit length
+- [Phase 02 Plan 01]: Exact match only on normalized phone (no fuzzy matching)
+- [Phase 02 Plan 01]: Intra-file duplicates: keep first occurrence, skip rest
+- [Phase 02 Plan 02]: Wizard-based import flow: Select → Preview → Confirm
+- [Phase 02 Plan 02]: Native file dialog via @tauri-apps/plugin-dialog
+- [Phase 02 Plan 02]: Auto-detect phone/name columns by Vietnamese/English header matching
+- [Phase 03 Plan 01]: INSERT OR IGNORE for template sync (preserves existing rows on re-sync)
+- [Phase 03 Plan 01]: sync_metadata key-value table for tracking last_synced_at
+- [Phase 03 Plan 01]: Contact lists grouped by DATE(created_at) since imported contacts share batch timestamps
 
 ### Pending Todos
 
@@ -87,6 +99,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-29T06:00:00.000Z
-Stopped at: Phase 2 plans created
-Resume file: .planning/phases/02-contact-import/02-contact-import-01-PLAN.md
+Last session: 2026-05-29T07:04:00.000Z
+Stopped at: Completed Phase 3 Plan 01 - Template sync module
+Resume file: .planning/phases/03-template-integration/03-template-integration-01-SUMMARY.md

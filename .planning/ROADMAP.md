@@ -62,7 +62,7 @@ Plans:
 **Plans**: 2 plans (2 waves) — ready to execute
 
 Plans:
-- [ ] 03-template-integration-01-PLAN.md — Rust backend: template sync from Zalo API, DB storage, Tauri commands (Wave 1)
+- [x] 03-template-integration-01-PLAN.md — Rust backend: template sync from Zalo API, DB storage, Tauri commands (Wave 1)
 - [ ] 03-template-integration-02-PLAN.md — React frontend: Templates page, expandable table, drag-drop mapping, live preview (Wave 2)
 
 ### Phase 4: Send Engine
@@ -119,7 +119,7 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2026-05-28 |
 | 2. Contact Import | 2/2 | Complete | 2026-05-29 |
-| 3. Template Integration | 0/2 | Planned | - |
+| 3. Template Integration | 1/2 | In Progress | - |
 | 4. Send Engine | 0/0 | Not started | - |
 | 5. Webhook & Delivery Tracking | 0/0 | Not started | - |
 | 6. Dashboard & Monitoring | 0/0 | Not started | - |
