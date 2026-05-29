@@ -152,6 +152,13 @@ pub fn run() {
             commands::campaigns_commands::get_campaign_status,
             commands::campaigns_commands::get_campaign_list,
             commands::campaigns_commands::get_quota_info,
+            commands::dashboard_commands::get_dashboard_stats,
+            commands::dashboard_commands::get_delivery_trend,
+            commands::dashboard_commands::get_filtered_campaigns,
+            commands::dashboard_commands::export_campaigns_csv,
+            commands::dashboard_commands::export_messages_csv,
+            commands::dashboard_commands::get_daily_quota,
+            commands::dashboard_commands::get_yesterday_report_rate,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
