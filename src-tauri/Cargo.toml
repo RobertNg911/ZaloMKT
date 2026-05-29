@@ -31,7 +31,15 @@ keyring = "3"
 tiny_http = "0.12"
 opener = "0.7"
 urlencoding = "2"
+csv = "1.4"
+calamine = "0.35"
+hmac = "0.12"
 rand = "0.8"
+sha2 = "0.10"
+tauri-plugin-dialog = "2.7.1"
+
+[dev-dependencies]
+tempfile = "3"
 
 [features]
 default = ["custom-protocol"]
