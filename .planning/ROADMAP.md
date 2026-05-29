@@ -11,7 +11,7 @@ ZaloMKT will be built in 7 phases, from Tauri desktop app foundation (scaffold, 
 ## Phases
 
 - [x] **Phase 1: Foundation** - Tauri scaffold, SQLite database, internal auth, and Zalo OA OAuth connection
-- [ ] **Phase 2: Contact Import** - CSV/Excel import with phone validation, dedup, and blacklist
+- [x] **Phase 2: Contact Import** - CSV/Excel import with phone validation, dedup, and blacklist
 - [ ] **Phase 3: Template Integration** - ZBS template fetching, parameter mapping, and preview
 - [ ] **Phase 4: Send Engine** - Campaign compose, queue-based send, and per-message status tracking
 - [ ] **Phase 5: Webhook & Delivery Tracking** - Delivery event processing and per-message status updates
@@ -36,20 +36,20 @@ Plans:
 - [x] 01-foundation-01-PLAN.md — Tauri scaffold, SQLite schema, internal auth (Wave 1)
 - [x] 01-foundation-02-PLAN.md — Zalo OA OAuth, system tray, token auto-refresh (Wave 2)
 
-### Phase 2: Contact Import
+### Phase 2: Contact Import ✅
 **Goal**: Users can import phone numbers from CSV or Excel files with automatic validation, normalization, deduplication, and blacklist management — purely local DB operations, no Zalo API calls.
 **Depends on**: Phase 1
 **Requirements**: CONT-01, CONT-02, CONT-03, CONT-04, CONT-05, CONT-06, CONT-07
 **Success Criteria** (what must be TRUE):
-   1. User can upload a CSV or Excel file and see a preview of parsed rows with phone numbers
-   2. Phone numbers are auto-normalized to standard Zalo format regardless of input format (0xxx, 84xxx, +84xxx)
-   3. Duplicate phone numbers within the file and against existing contacts are detected, flagged, and can be removed before import
-   4. User can view, add to, and manage a blacklist; blacklisted numbers are flagged during import and excluded from campaigns
-**Plans**: 2 plans (2 waves)
+    1. ✅ User can upload a CSV or Excel file and see a preview of parsed rows with phone numbers
+    2. ✅ Phone numbers are auto-normalized to standard Zalo format regardless of input format (0xxx, 84xxx, +84xxx)
+    3. ✅ Duplicate phone numbers within the file and against existing contacts are detected, flagged, and can be removed before import
+    4. ✅ User can view, add to, and manage a blacklist; blacklisted numbers are flagged during import and excluded from campaigns
+**Plans**: 2 plans (2 waves) — both complete
 
 Plans:
-- [ ] 02-contact-import-01-PLAN.md — Rust backend: CSV/Excel parsing, phone normalization, dedup, blacklist CRUD, Tauri commands (Wave 1)
-- [ ] 02-contact-import-02-PLAN.md — React frontend: Contacts page, Import Wizard, Contact Table, Blacklist Panel (Wave 2)
+- [x] 02-contact-import-01-PLAN.md — Rust backend: CSV/Excel parsing, phone normalization, dedup, blacklist CRUD, Tauri commands (Wave 1)
+- [x] 02-contact-import-02-PLAN.md — React frontend: Contacts page, Import Wizard, Contact Table, Blacklist Panel (Wave 2)
 
 ### Phase 3: Template Integration
 **Goal**: Users can browse approved ZBS templates fetched from Zalo API and map CSV data columns to template parameters through a visual UI.
@@ -57,9 +57,13 @@ Plans:
 **Requirements**: TMPL-01, TMPL-02, TMPL-03, TMPL-04
 **Success Criteria** (what must be TRUE):
   1. User can view the full list of ZBS templates fetched from Zalo API, with name, tag (transaction/CSKH/promotion), status, and params displayed
-  2. User can map CSV column names to template parameter fields via a visual mapping UI (dropdown or drag-and-drop)
+  2. User can map CSV column names to template parameter fields via a visual drag-and-drop mapping UI
   3. User can preview the rendered template with sample data from the first contact row before sending
-**Plans**: TBD
+**Plans**: 2 plans (2 waves) — ready to execute
+
+Plans:
+- [ ] 03-template-integration-01-PLAN.md — Rust backend: template sync from Zalo API, DB storage, Tauri commands (Wave 1)
+- [ ] 03-template-integration-02-PLAN.md — React frontend: Templates page, expandable table, drag-drop mapping, live preview (Wave 2)
 
 ### Phase 4: Send Engine
 **Goal**: Users can compose and execute campaigns, sending ZBS template messages to a contact list with queue-based reliability, campaign state machine tracking, and clear human-readable error feedback.
@@ -114,8 +118,8 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2026-05-28 |
-| 2. Contact Import | 0/2 | Planning | 2026-05-29 |
-| 3. Template Integration | 0/0 | Not started | - |
+| 2. Contact Import | 2/2 | Complete | 2026-05-29 |
+| 3. Template Integration | 0/2 | Planned | - |
 | 4. Send Engine | 0/0 | Not started | - |
 | 5. Webhook & Delivery Tracking | 0/0 | Not started | - |
 | 6. Dashboard & Monitoring | 0/0 | Not started | - |
