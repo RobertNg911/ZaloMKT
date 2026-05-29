@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: Phase 3 context gathered
-last_updated: "2026-05-29T07:04:00.000Z"
-last_activity: "2026-05-29 — Phase 3 executed: Template sync module (Plan 01)"
+status: completed
+stopped_at: Completed 03-template-integration-02-PLAN.md
+last_updated: "2026-05-29T07:19:17.556Z"
+last_activity: "2026-05-29 — Phase 3 executed: Template UI (Plan 02)"
 progress:
   total_phases: 7
-  completed_phases: 2
-  total_plans: 5
-  completed_plans: 5
-  percent: 71
+  completed_phases: 3
+  total_plans: 6
+  completed_plans: 6
+  percent: 86
 ---
 
 # Project State
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-05-28)
 
 ## Current Position
 
-Phase: 3 of 7 (Template Integration) 🔄 In Progress
-Plans: 1 of 2 executed (Plan 01 complete - Rust backend)
-Status: Plan 01 complete — Template sync module, Tauri commands, and tests
-Last activity: 2026-05-29 — Phase 3 executed: Template sync module (Plan 01)
+Phase: 3 of 7 (Template Integration) ✅ Complete
+Plans: 2 of 2 executed (Plan 02 complete - Template UI)
+Status: Phase 3 complete — Template sync module + Templates UI with drag-and-drop mapping
+Last activity: 2026-05-29 — Phase 3 executed: Template UI (Plan 02)
 
-Progress: [==============>      ] 71%
+Progress: [================>    ] 86%
 
 ## Performance Metrics
 
@@ -45,7 +45,7 @@ Progress: [==============>      ] 71%
 |-------|-------|-------|----------|
 | 01-foundation | 2 | ~15h | ~7.5h |
 | 02-contact-import | 2 | ~1m | ~0.5m |
-| 03-template-integration | 1 | 24 min | 24 min |
+| 03-template-integration | 2 | 26 min | 13 min |
 
 **Recent Trend:**
 - Last 5 plans: P01 (16 min, 3 tasks), P02 (14h 27m, 3 tasks)
@@ -55,6 +55,7 @@ Progress: [==============>      ] 71%
 | Phase 01-foundation P01 | 16 | 3 tasks | 42 files |
 | Phase 01-foundation P02 | 14h 27m | 3 tasks | 23 files |
 | Phase 03-template-integration P01 | 24 min | 2 tasks | 8 files |
+| Phase 03-template-integration P02 | 2 min | 2 tasks | 10 files |
 
 ## Accumulated Context
 
@@ -88,6 +89,8 @@ Recent decisions affecting current work:
 - [Phase 03 Plan 01]: INSERT OR IGNORE for template sync (preserves existing rows on re-sync)
 - [Phase 03 Plan 01]: sync_metadata key-value table for tracking last_synced_at
 - [Phase 03 Plan 01]: Contact lists grouped by DATE(created_at) since imported contacts share batch timestamps
+- [Phase 03 Plan 02]: @dnd-kit over react-dnd for drag-and-drop (modern, maintained, tree-shakeable)
+- [Phase 03 Plan 02]: Expandable table row pattern for template detail view
 
 ### Pending Todos
 
@@ -99,6 +102,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-29T07:04:00.000Z
-Stopped at: Completed Phase 3 Plan 01 - Template sync module
-Resume file: .planning/phases/03-template-integration/03-template-integration-01-SUMMARY.md
+Last session: 2026-05-29T07:19:17.552Z
+Stopped at: Completed 03-template-integration-02-PLAN.md
+Resume file: None
