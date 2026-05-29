@@ -37,15 +37,19 @@ Plans:
 - [x] 01-foundation-02-PLAN.md — Zalo OA OAuth, system tray, token auto-refresh (Wave 2)
 
 ### Phase 2: Contact Import
-**Goal**: Users can import phone numbers from CSV or Excel files with automatic validation, normalization, deduplication, and blacklist management — no Zalo API calls needed, purely local DB operations.
+**Goal**: Users can import phone numbers from CSV or Excel files with automatic validation, normalization, deduplication, and blacklist management — purely local DB operations, no Zalo API calls.
 **Depends on**: Phase 1
 **Requirements**: CONT-01, CONT-02, CONT-03, CONT-04, CONT-05, CONT-06, CONT-07
 **Success Criteria** (what must be TRUE):
-  1. User can upload a CSV or Excel file and see a preview of parsed rows with phone numbers
-  2. Phone numbers are auto-normalized to standard Zalo format regardless of input format (0xxx, 84xxx, +84xxx)
-  3. Duplicate phone numbers within the file and against existing contacts are detected, flagged, and can be removed before import
-  4. User can view, add to, and manage a blacklist; blacklisted numbers are flagged during import and excluded from campaigns
-**Plans**: TBD
+   1. User can upload a CSV or Excel file and see a preview of parsed rows with phone numbers
+   2. Phone numbers are auto-normalized to standard Zalo format regardless of input format (0xxx, 84xxx, +84xxx)
+   3. Duplicate phone numbers within the file and against existing contacts are detected, flagged, and can be removed before import
+   4. User can view, add to, and manage a blacklist; blacklisted numbers are flagged during import and excluded from campaigns
+**Plans**: 2 plans (2 waves)
+
+Plans:
+- [ ] 02-contact-import-01-PLAN.md — Rust backend: CSV/Excel parsing, phone normalization, dedup, blacklist CRUD, Tauri commands (Wave 1)
+- [ ] 02-contact-import-02-PLAN.md — React frontend: Contacts page, Import Wizard, Contact Table, Blacklist Panel (Wave 2)
 
 ### Phase 3: Template Integration
 **Goal**: Users can browse approved ZBS templates fetched from Zalo API and map CSV data columns to template parameters through a visual UI.
@@ -110,7 +114,7 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2026-05-28 |
-| 2. Contact Import | 0/0 | Not started | - |
+| 2. Contact Import | 0/2 | Planning | 2026-05-29 |
 | 3. Template Integration | 0/0 | Not started | - |
 | 4. Send Engine | 0/0 | Not started | - |
 | 5. Webhook & Delivery Tracking | 0/0 | Not started | - |
