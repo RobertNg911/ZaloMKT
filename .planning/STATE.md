@@ -4,12 +4,13 @@ milestone: v1.0
 milestone_name: milestone
 status: completed
 stopped_at: Phase 5 context gathered
-last_updated: "2026-05-29T08:29:26.945Z"
-last_activity: "2026-05-29 — Phase 4 executed: Send Engine Frontend (Plan 02)"
+last_updated: "2026-05-29T08:45:00.000Z"
+last_activity: "2026-05-29 — Phase 5 planned: Webhook server + Campaign detail UI (2 plans)"
 progress:
   total_phases: 7
   completed_phases: 4
-  total_plans: 8
+  planned_phases: 1
+  total_plans: 10
   completed_plans: 8
   percent: 100
 ---
@@ -25,10 +26,10 @@ See: .planning/PROJECT.md (updated 2026-05-28)
 
 ## Current Position
 
-Phase: 4 of 7 (Send Engine) ✅ Complete
-Plans: 2 of 2 executed (Plan 02 - Frontend)
-Status: Phase 4 complete — Campaign frontend (compose form, history, send dialog, progress polling)
-Last activity: 2026-05-29 — Phase 4 executed: Send Engine Frontend (Plan 02)
+Phase: 5 of 7 (Webhook & Delivery Tracking) 📋 Planned
+Plans: 2 of 2 planned (Plan 01 - Backend, Plan 02 - Frontend)
+Status: Phase 5 planned — ready for execution
+Last activity: 2026-05-29 — Phase 5 planned: Webhook server backend + Campaign detail frontend
 
 Progress: [====================] 100%
 
@@ -47,6 +48,7 @@ Progress: [====================] 100%
 | 02-contact-import | 2 | ~1m | ~0.5m |
 | 03-template-integration | 2 | 26 min | 13 min |
 | 04-send-engine | 2 | 54 min | 27 min |
+| 05-webhook-delivery-tracking | 2 | Planned | - |
 
 **Recent Trend:**
 - Last plan: P04-02 (12 min, 2 tasks)
