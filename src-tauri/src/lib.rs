@@ -1,6 +1,8 @@
 mod db;
 mod auth;
 mod commands;
+mod contacts;
+mod templates;
 mod zalo;
 mod scheduler;
 mod tray;
@@ -16,6 +18,7 @@ pub fn run() {
 
     tauri::Builder::default()
         .plugin(tauri_plugin_shell::init())
+        .plugin(tauri_plugin_dialog::init())
         .setup(|app| {
             let app_handle = app.handle().clone();
             let app_handle2 = app_handle.clone();
@@ -118,6 +121,13 @@ pub fn run() {
             commands::zalo_commands::refresh_oauth_token,
             commands::zalo_commands::disconnect_oa,
             commands::zalo_commands::get_scheduler_logs,
+            commands::contacts_commands::preview_import,
+            commands::contacts_commands::confirm_import,
+            commands::contacts_commands::get_contacts,
+            commands::contacts_commands::get_blacklist,
+            commands::contacts_commands::add_to_blacklist,
+            commands::contacts_commands::remove_from_blacklist,
+            commands::contacts_commands::import_blacklist_csv,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
