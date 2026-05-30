@@ -111,17 +111,21 @@ Plans:
 - [x] 06-dashboard-monitoring-01-PLAN.md — Dashboard backend: SQL aggregation, CSV export, 7 Tauri commands (Wave 1) ✅
 - [ ] 06-dashboard-monitoring-02-PLAN.md — Dashboard frontend: stat cards, Recharts line chart, filter bar, quality banner (Wave 2)
 
-### Phase 7: Scheduling & Campaign Operations
+### Phase 7: Scheduling & Campaign Operations ✅
 **Goal**: Users can schedule campaigns for future delivery, save draft campaigns, clone existing campaigns, and resend failed messages — the full campaign lifecycle beyond immediate send.
 **Depends on**: Phase 4 (send engine)
 **Requirements**: CAMP-07, CAMP-08, CAMP-09, CAMP-10, CAMP-11
 **Success Criteria** (what must be TRUE):
-  1. User can schedule a campaign for a future date/time with timezone selector (default Asia/Ho_Chi_Minh)
-  2. Scheduled campaigns trigger automatically via background cron scheduler, even when app is minimized to tray
-  3. User can save a partially configured campaign as draft and resume editing later
-  4. User can clone an existing campaign as a new draft, preserving template and parameter configuration
-  5. User can resend failed messages from a campaign, preserving original parameter values
-**Plans**: TBD
+   1. ✅ User can schedule a campaign for a future date/time with timezone selector (default Asia/Ho_Chi_Minh)
+   2. ✅ Scheduled campaigns trigger automatically via background cron scheduler, even when app is minimized to tray
+   3. ✅ User can save a partially configured campaign as draft and resume editing later
+   4. ✅ User can clone an existing campaign as a new draft, preserving template and parameter configuration
+   5. ✅ User can resend failed messages from a campaign, preserving original parameter values
+**Plans**: 2 plans (2 waves) — both complete
+
+Plans:
+- [x] 07-scheduling-operations-01-PLAN.md — Scheduling backend: models, scheduler, clone/resend/draft handlers, 5 Tauri commands (Wave 1)
+- [x] 07-scheduling-operations-02-PLAN.md — Scheduling frontend: schedule toggle, clone/resend dialogs, save/resume drafts (Wave 2)
 
 ## Progress
 
