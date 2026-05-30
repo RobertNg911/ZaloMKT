@@ -25,8 +25,12 @@ export default function Campaigns({ user: _user, onViewDetail }: CampaignsProps)
 
   // Draft resume state
   const [resumeData, setResumeData] = useState<DraftSaveInput | null>(null);
-  // Used by handleResumeDraft in Task 3
-  void setResumeData;
+
+  // Clone dialog state
+  const [cloneTarget, setCloneTarget] = useState<Campaign | null>(null);
+  const [cloneName, setCloneName] = useState("");
+  const [showCloneDialog, setShowCloneDialog] = useState(false);
+  const [cloning, setCloning] = useState(false);
 
   const loadCampaigns = useCallback(async () => {
     try {
@@ -110,6 +114,51 @@ export default function Campaigns({ user: _user, onViewDetail }: CampaignsProps)
     }
   };
 
+  const handleClone = (campaign: Campaign) => {
+    setCloneTarget(campaign);
+    setCloneName(`${campaign.name} (Copy)`);
+    setShowCloneDialog(true);
+  };
+
+  const handleConfirmClone = async () => {
+    if (!cloneTarget) return;
+    setCloning(true);
+    try {
+      const { cloneCampaign } = await import("../lib/campaigns");
+      const result = await cloneCampaign({
+        source_campaign_id: cloneTarget.id,
+        new_name: cloneName,
+      });
+      setShowCloneDialog(false);
+      setCloneTarget(null);
+      loadCampaigns();
+      alert(`Campaign cloned successfully! New campaign has ${result.contact_count} contacts.`);
+    } catch (e) {
+      alert(String(e));
+    } finally {
+      setCloning(false);
+    }
+  };
+
+  const handleResumeDraft = async (campaign: Campaign) => {
+    try {
+      const { resumeDraft } = await import("../lib/campaigns");
+      const data = await resumeDraft(campaign.id);
+      const input: DraftSaveInput = {
+        name: data.campaign.name,
+        campaign_id: data.campaign.id,
+        template_id: data.campaign.template_id,
+        contact_list_date: data.campaign.contact_list_name,
+        scheduled_at: data.campaign.scheduled_at,
+        timezone: data.campaign.timezone,
+      };
+      setResumeData(input);
+      setActiveTab("compose");
+    } catch (e) {
+      alert(String(e));
+    }
+  };
+
   const refreshList = () => {
     loadCampaigns();
   };
@@ -165,7 +214,7 @@ export default function Campaigns({ user: _user, onViewDetail }: CampaignsProps)
         loading ? (
           <div className="text-center text-muted-foreground py-12">Loading campaigns...</div>
         ) : (
-          <CampaignList campaigns={campaigns} onRefresh={refreshList} onViewDetail={onViewDetail} />
+          <CampaignList campaigns={campaigns} onRefresh={refreshList} onViewDetail={onViewDetail} onClone={handleClone} onResumeDraft={handleResumeDraft} />
         )
       )}
 
@@ -179,6 +228,47 @@ export default function Campaigns({ user: _user, onViewDetail }: CampaignsProps)
           onConfirm={handleConfirmSend}
           onCancel={handleCancelSend}
         />
+      )}
+
+      {/* Clone campaign dialog */}
+      {showCloneDialog && cloneTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50" onClick={() => !cloning && setShowCloneDialog(false)}>
+          <div className="bg-white rounded-lg shadow-xl p-6 w-full max-w-md" onClick={e => e.stopPropagation()}>
+            <h3 className="text-lg font-semibold mb-4">Clone Campaign</h3>
+            <p className="text-sm text-muted-foreground mb-4">
+              Create a new campaign based on "{cloneTarget.name}"
+            </p>
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium mb-1">New Campaign Name</label>
+                <input
+                  type="text"
+                  value={cloneName}
+                  onChange={e => setCloneName(e.target.value)}
+                  className="w-full rounded-md border px-3 py-2 text-sm"
+                  placeholder="Enter campaign name"
+                  autoFocus
+                />
+              </div>
+              <div className="flex justify-end gap-2">
+                <button
+                  onClick={() => { setShowCloneDialog(false); setCloneTarget(null); }}
+                  className="px-4 py-2 text-sm rounded-md border hover:bg-accent"
+                  disabled={cloning}
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleConfirmClone}
+                  disabled={!cloneName.trim() || cloning}
+                  className="px-4 py-2 text-sm rounded-md bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {cloning ? "Cloning..." : "Clone Campaign"}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* Sending progress inline */}

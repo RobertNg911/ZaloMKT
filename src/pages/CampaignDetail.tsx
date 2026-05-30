@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import type { Campaign, MessageInfo } from "../types/campaigns";
 import { getCampaignStatus, getCampaignMessages } from "../lib/campaigns";
 import { MessageStatusTable } from "../components/MessageStatusTable";
-import { ArrowLeft, Loader2, CheckCircle, XCircle, Send, Clock } from "lucide-react";
+import { ArrowLeft, Loader2, CheckCircle, XCircle, Send, Clock, RefreshCw } from "lucide-react";
 
 interface CampaignDetailProps {
   campaignId: number;
@@ -73,6 +73,35 @@ export default function CampaignDetail({ campaignId, onBack }: CampaignDetailPro
     return () => clearInterval(interval);
   }, [campaign, campaignId]);
 
+  // Resend failed state
+  const [showResendDialog, setShowResendDialog] = useState(false);
+  const [resendName, setResendName] = useState("");
+  const [resending, setResending] = useState(false);
+
+  const handleResendFailed = () => {
+    if (!campaign) return;
+    setResendName(`${campaign.name} (Resend Failed)`);
+    setShowResendDialog(true);
+  };
+
+  const handleConfirmResend = async () => {
+    if (!campaign) return;
+    setResending(true);
+    try {
+      const { resendFailed } = await import("../lib/campaigns");
+      const result = await resendFailed({
+        source_campaign_id: campaign.id,
+        new_name: resendName,
+      });
+      setShowResendDialog(false);
+      alert(`Resend campaign created! ${result.contact_count} failed messages will be resent.`);
+    } catch (e) {
+      alert(String(e));
+    } finally {
+      setResending(false);
+    }
+  };
+
   if (error && !campaign) {
     return (
       <div className="space-y-6">
@@ -129,6 +158,14 @@ export default function CampaignDetail({ campaignId, onBack }: CampaignDetailPro
               }`}>
                 {campaign.status.charAt(0).toUpperCase() + campaign.status.slice(1)}
               </span>
+              {campaign.failed_count > 0 && (
+                <button
+                  onClick={handleResendFailed}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-md border border-red-200 text-red-700 bg-red-50 hover:bg-red-100 transition-colors"
+                >
+                  <RefreshCw className="h-3 w-3" /> Resend Failed ({campaign.failed_count})
+                </button>
+              )}
             </div>
           </div>
 
@@ -177,6 +214,47 @@ export default function CampaignDetail({ campaignId, onBack }: CampaignDetailPro
             <h2 className="text-lg font-semibold mb-3">Message Status</h2>
             <MessageStatusTable messages={messages} loading={loadingMessages} />
           </div>
+
+          {/* Resend failed dialog */}
+          {showResendDialog && campaign && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50" onClick={() => !resending && setShowResendDialog(false)}>
+              <div className="bg-white rounded-lg shadow-xl p-6 w-full max-w-md" onClick={e => e.stopPropagation()}>
+                <h3 className="text-lg font-semibold mb-2">Resend Failed Messages</h3>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Create a new campaign to resend {campaign.failed_count} failed message(s) from "{campaign.name}"
+                </p>
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium mb-1">New Campaign Name</label>
+                    <input
+                      type="text"
+                      value={resendName}
+                      onChange={e => setResendName(e.target.value)}
+                      className="w-full rounded-md border px-3 py-2 text-sm"
+                      placeholder="Enter campaign name"
+                      autoFocus
+                    />
+                  </div>
+                  <div className="flex justify-end gap-2">
+                    <button
+                      onClick={() => setShowResendDialog(false)}
+                      className="px-4 py-2 text-sm rounded-md border hover:bg-accent"
+                      disabled={resending}
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      onClick={handleConfirmResend}
+                      disabled={!resendName.trim() || resending}
+                      className="px-4 py-2 text-sm rounded-md bg-red-600 text-white hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {resending ? "Creating..." : "Create Resend Campaign"}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </>
       ) : null}
     </div>

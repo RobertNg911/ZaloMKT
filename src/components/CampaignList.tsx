@@ -1,11 +1,13 @@
 import { useState } from "react";
 import type { Campaign, CampaignStatus } from "../types/campaigns";
-import { RefreshCw, Send, CheckCircle, AlertTriangle, XCircle, Clock } from "lucide-react";
+import { RefreshCw, Send, CheckCircle, AlertTriangle, XCircle, Clock, Copy, Edit } from "lucide-react";
 
 interface CampaignListProps {
   campaigns: Campaign[];
   onRefresh: () => void;
   onViewDetail?: (campaignId: number) => void;
+  onClone?: (campaign: Campaign) => void;
+  onResumeDraft?: (campaign: Campaign) => void;
 }
 
 // Status badge config
@@ -40,7 +42,19 @@ function formatDate(dateStr: string | null): string {
   }
 }
 
-export function CampaignList({ campaigns, onRefresh, onViewDetail }: CampaignListProps) {
+function formatScheduledDate(dateStr: string | null): string {
+  if (!dateStr) return "";
+  try {
+    return new Date(dateStr).toLocaleDateString("vi-VN", {
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit",
+    });
+  } catch {
+    return dateStr;
+  }
+}
+
+export function CampaignList({ campaigns, onRefresh, onViewDetail, onClone, onResumeDraft }: CampaignListProps) {
   const [sortField, setSortField] = useState<"created_at" | "name" | "status">("created_at");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
 
@@ -121,6 +135,9 @@ export function CampaignList({ campaigns, onRefresh, onViewDetail }: CampaignLis
               <th className="text-left px-4 py-3 font-medium text-xs text-muted-foreground uppercase tracking-wider">
                 Completed
               </th>
+              <th className="text-right px-4 py-3 font-medium text-xs text-muted-foreground uppercase tracking-wider">
+                Actions
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y">
@@ -136,7 +153,18 @@ export function CampaignList({ campaigns, onRefresh, onViewDetail }: CampaignLis
                   <div className="text-xs text-muted-foreground">{campaign.template_name}</div>
                 </td>
                 <td className="px-4 py-3">
-                  <StatusBadge status={campaign.status} />
+                  {campaign.status === "draft" && campaign.scheduled_at ? (
+                    <div>
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium border bg-amber-100 text-amber-700 border-amber-200">
+                        <Clock className="h-3 w-3" /> Scheduled
+                      </span>
+                      <div className="text-[10px] text-muted-foreground mt-0.5">
+                        {formatScheduledDate(campaign.scheduled_at)}
+                      </div>
+                    </div>
+                  ) : (
+                    <StatusBadge status={campaign.status} />
+                  )}
                 </td>
                 <td className="px-4 py-3 text-muted-foreground">
                   {campaign.total_contacts}
@@ -159,6 +187,28 @@ export function CampaignList({ campaigns, onRefresh, onViewDetail }: CampaignLis
                 </td>
                 <td className="px-4 py-3 text-muted-foreground text-xs">
                   {formatDate(campaign.completed_at)}
+                </td>
+                <td className="px-4 py-3 text-right">
+                  <div className="flex items-center justify-end gap-1">
+                    {campaign.status === "draft" && !campaign.scheduled_at && onResumeDraft && (
+                      <button
+                        onClick={() => onResumeDraft(campaign)}
+                        className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded transition-colors"
+                        title="Resume editing draft"
+                      >
+                        <Edit className="h-3 w-3" /> Resume
+                      </button>
+                    )}
+                    {onClone && campaign.status !== "draft" && (
+                      <button
+                        onClick={() => onClone(campaign)}
+                        className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-accent rounded transition-colors"
+                        title="Clone this campaign"
+                      >
+                        <Copy className="h-3 w-3" /> Clone
+                      </button>
+                    )}
+                  </div>
                 </td>
               </tr>
             ))}
