@@ -85,6 +85,16 @@ pub fn run() {
                             scheduler::token_refresh::start_token_refresh_scheduler(scheduler_manager);
                         });
 
+                        // Start the campaign scheduler in background
+                        let campaign_pool = app_handle3.state::<sqlx::SqlitePool>();
+                        let campaign_pool = campaign_pool.inner().clone();
+                        let campaign_oa = manager.clone();
+                        tokio::spawn(async move {
+                            tokio::time::sleep(tokio::time::Duration::from_secs(10)).await;
+                            log::info!("Starting campaign scheduler");
+                            scheduler::campaign_scheduler::start_campaign_scheduler(campaign_pool, campaign_oa);
+                        });
+
                         log::info!("OAuth manager initialized successfully");
                     }
                     Err(e) => {
@@ -152,6 +162,11 @@ pub fn run() {
             commands::campaigns_commands::get_campaign_status,
             commands::campaigns_commands::get_campaign_list,
             commands::campaigns_commands::get_quota_info,
+            commands::campaigns_commands::clone_campaign,
+            commands::campaigns_commands::resend_failed,
+            commands::campaigns_commands::save_draft,
+            commands::campaigns_commands::get_drafts,
+            commands::campaigns_commands::resume_draft,
             commands::dashboard_commands::get_dashboard_stats,
             commands::dashboard_commands::get_delivery_trend,
             commands::dashboard_commands::get_filtered_campaigns,
