@@ -92,3 +92,72 @@ pub struct CampaignResult {
     pub sent: i64,
     pub failed: i64,
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_campaign_has_scheduling_fields() {
+        let campaign = Campaign {
+            id: 1,
+            name: "test".to_string(),
+            status: "draft".to_string(),
+            template_id: None,
+            template_name: None,
+            contact_list_name: None,
+            total_contacts: 0,
+            sent_count: 0,
+            failed_count: 0,
+            delivered_count: 0,
+            started_at: None,
+            completed_at: None,
+            scheduled_at: None,
+            timezone: None,
+            created_at: "now".to_string(),
+            updated_at: "now".to_string(),
+        };
+        assert!(campaign.scheduled_at.is_none());
+        assert_eq!(campaign.timezone, None);
+    }
+
+    #[test]
+    fn test_campaign_compose_input_has_scheduling() {
+        let input = CampaignComposeInput {
+            name: "test".to_string(),
+            template_id: 1,
+            contact_list_date: "2026-01-01".to_string(),
+            param_mapping: vec![],
+            scheduled_at: Some("2026-06-01T10:00:00".to_string()),
+            timezone: Some("Asia/Ho_Chi_Minh".to_string()),
+        };
+        assert!(input.scheduled_at.is_some());
+        assert_eq!(input.timezone, Some("Asia/Ho_Chi_Minh".to_string()));
+    }
+
+    #[test]
+    fn test_new_types_compile() {
+        let clone_input = CloneCampaignInput {
+            source_campaign_id: 1,
+            new_name: "Clone".to_string(),
+        };
+        assert_eq!(clone_input.source_campaign_id, 1);
+
+        let resend_input = ResendFailedInput {
+            source_campaign_id: 1,
+            new_name: "Resend".to_string(),
+        };
+        assert_eq!(resend_input.new_name, "Resend");
+
+        let draft = DraftSaveInput {
+            campaign_id: None,
+            name: Some("Draft".to_string()),
+            template_id: None,
+            contact_list_date: None,
+            param_mapping: None,
+            scheduled_at: None,
+            timezone: None,
+        };
+        assert_eq!(draft.name, Some("Draft".to_string()));
+    }
+}
