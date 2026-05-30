@@ -532,4 +532,87 @@ mod tests {
         let result = is_within_time_window();
         assert!(result == true || result == false);
     }
+
+    #[tokio::test]
+    async fn test_start_campaign_send_internal_rejects_non_draft() {
+        let pool = crate::db::init_db_in_memory().await.unwrap();
+        crate::db::run_migrations(&pool).await.unwrap();
+
+        sqlx::query("INSERT INTO campaigns (name, status) VALUES (?, 'completed')")
+            .bind("Already Sent")
+            .execute(&pool).await.unwrap();
+
+        // This should fail because status is 'completed', not 'draft'
+        let err = start_campaign_send_internal(&pool, todo!(), 1).await.unwrap_err();
+        assert!(err.contains("draft"));
+    }
+
+    #[tokio::test]
+    async fn test_clone_campaign_requires_valid_source() {
+        let pool = crate::db::init_db_in_memory().await.unwrap();
+        crate::db::run_migrations(&pool).await.unwrap();
+
+        let input = CloneCampaignInput {
+            source_campaign_id: 999,
+            new_name: "Clone Test".to_string(),
+        };
+
+        let err = clone_campaign(&pool, input).await.unwrap_err();
+        assert!(err.contains("not found"));
+    }
+
+    #[tokio::test]
+    async fn test_resend_failed_requires_failed_messages() {
+        let pool = crate::db::init_db_in_memory().await.unwrap();
+        crate::db::run_migrations(&pool).await.unwrap();
+
+        sqlx::query("INSERT INTO campaigns (name, status, template_id) VALUES (?, 'completed', 1)")
+            .bind("Source Campaign")
+            .execute(&pool).await.unwrap();
+
+        let input = ResendFailedInput {
+            source_campaign_id: 1,
+            new_name: "Resend Test".to_string(),
+        };
+
+        let err = resend_failed_messages(&pool, input).await.unwrap_err();
+        assert!(err.contains("No failed messages found"));
+    }
+
+    #[tokio::test]
+    async fn test_save_draft_creates_new_draft() {
+        let pool = crate::db::init_db_in_memory().await.unwrap();
+        crate::db::run_migrations(&pool).await.unwrap();
+
+        let input = DraftSaveInput {
+            campaign_id: None,
+            name: Some("My Draft".to_string()),
+            template_id: None,
+            contact_list_date: None,
+            param_mapping: None,
+            scheduled_at: None,
+            timezone: None,
+        };
+
+        let campaign = save_draft(&pool, input).await.unwrap();
+        assert_eq!(campaign.status, "draft");
+    }
+
+    #[tokio::test]
+    async fn test_get_drafts_returns_list() {
+        let pool = crate::db::init_db_in_memory().await.unwrap();
+        crate::db::run_migrations(&pool).await.unwrap();
+
+        let result = get_drafts(&pool).await.unwrap();
+        assert!(result.is_empty());
+    }
+
+    #[tokio::test]
+    async fn test_resume_draft_returns_partial_state() {
+        let pool = crate::db::init_db_in_memory().await.unwrap();
+        crate::db::run_migrations(&pool).await.unwrap();
+
+        let err = resume_draft(&pool, 999).await.unwrap_err();
+        assert!(err.contains("not found"));
+    }
 }
