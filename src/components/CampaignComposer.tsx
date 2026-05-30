@@ -65,6 +65,8 @@ export function CampaignComposer({ onCompose }: CampaignComposerProps) {
       template_id: selectedTemplateId,
       contact_list_date: selectedListDate,
       param_mapping: paramMapping.filter(m => m.column_name),
+      scheduled_at: null,
+      timezone: null,
     };
     onCompose(input);
   };

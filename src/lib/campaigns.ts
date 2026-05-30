@@ -1,5 +1,5 @@
 import { invokeCommand } from "./api";
-import type { Campaign, CampaignComposeInput, QuotaInfo, MessageInfo } from "../types/campaigns";
+import type { Campaign, CampaignComposeInput, QuotaInfo, MessageInfo, CloneCampaignInput, CloneCampaignResult, ResendFailedInput, DraftSaveInput, DraftResumeData } from "../types/campaigns";
 
 export async function composeCampaign(input: CampaignComposeInput): Promise<Campaign> {
   const token = (await import("./auth")).getToken();
@@ -29,4 +29,29 @@ export async function getQuotaInfo(templateId: number, contactCount: number): Pr
 export async function getCampaignMessages(campaignId: number): Promise<MessageInfo[]> {
   const token = (await import("./auth")).getToken();
   return invokeCommand<MessageInfo[]>("get_campaign_messages", { token, campaign_id: campaignId });
+}
+
+export async function cloneCampaign(input: CloneCampaignInput): Promise<CloneCampaignResult> {
+  const token = (await import("./auth")).getToken();
+  return invokeCommand<CloneCampaignResult>("clone_campaign", { token, input });
+}
+
+export async function resendFailed(input: ResendFailedInput): Promise<CloneCampaignResult> {
+  const token = (await import("./auth")).getToken();
+  return invokeCommand<CloneCampaignResult>("resend_failed", { token, input });
+}
+
+export async function saveDraft(input: DraftSaveInput): Promise<Campaign> {
+  const token = (await import("./auth")).getToken();
+  return invokeCommand<Campaign>("save_draft", { token, input });
+}
+
+export async function getDrafts(): Promise<Campaign[]> {
+  const token = (await import("./auth")).getToken();
+  return invokeCommand<Campaign[]>("get_drafts", { token });
+}
+
+export async function resumeDraft(campaignId: number): Promise<DraftResumeData> {
+  const token = (await import("./auth")).getToken();
+  return invokeCommand<DraftResumeData>("resume_draft", { token, campaign_id: campaignId });
 }
