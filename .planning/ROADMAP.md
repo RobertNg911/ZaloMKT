@@ -108,7 +108,7 @@ Plans:
 **Plans**: 2 plans (2 waves)
 
 Plans:
-- [ ] 06-dashboard-monitoring-01-PLAN.md — Dashboard backend: SQL aggregation, CSV export, 7 Tauri commands (Wave 1)
+- [x] 06-dashboard-monitoring-01-PLAN.md — Dashboard backend: SQL aggregation, CSV export, 7 Tauri commands (Wave 1) ✅
 - [ ] 06-dashboard-monitoring-02-PLAN.md — Dashboard frontend: stat cards, Recharts line chart, filter bar, quality banner (Wave 2)
 
 ### Phase 7: Scheduling & Campaign Operations
@@ -133,6 +133,6 @@ Plans:
 | 2. Contact Import | 2/2 | Complete | 2026-05-29 |
 | 3. Template Integration | 2/2 | Complete    | 2026-05-29 |
 | 4. Send Engine | 2/2 | Complete    | 2026-05-29 |
-| 5. Webhook & Delivery Tracking | 1/2 | In Progress | - |
-| 6. Dashboard & Monitoring | 0/2 | Planned | - |
+| 5. Webhook & Delivery Tracking | 2/2 | Complete | 2026-05-29 |
+| 6. Dashboard & Monitoring | 1/2 | In Progress | 2026-05-30 |
 | 7. Scheduling & Operations | 0/0 | Not started | - |

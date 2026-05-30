@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: Phase 6 context gathered
-last_updated: "2026-05-29T13:52:51.414Z"
-last_activity: "2026-05-29 — Phase 5 Plan 02 executed: Campaign detail frontend (2 min, 3 tasks)"
+status: completed
+stopped_at: Phase 6 Plan 01 completed — Dashboard backend
+last_updated: "2026-05-30T09:51:44.156Z"
+last_activity: "2026-05-30 — Phase 6 Plan 01 executed: Dashboard backend (2 min, 2 tasks)"
 progress:
   total_phases: 7
   completed_phases: 5
   total_plans: 12
-  completed_plans: 10
-  percent: 83
+  completed_plans: 11
+  percent: 92
 ---
 
 # Project State
@@ -21,17 +21,17 @@ progress:
 See: .planning/PROJECT.md (updated 2026-05-28)
 
 **Core value:** Send ZBS template messages to a phone number list reliably, track which messages were delivered, and manage campaigns without manual per-message work.
-**Current focus:** Phase 4: Send Engine
+**Current focus:** Phase 6: Dashboard & Monitoring
 
 ## Current Position
 
-Phase: 6 of 7 (Dashboard & Monitoring) 🔷 Planned
-Plans: 2 planned (Plan 01 - Backend 🔷, Plan 02 - Frontend 🔷)
-Status: Phase 6 planned — Dashboard backend with aggregation queries, CSV export, 7 Tauri commands; Dashboard frontend with stat cards, Recharts line chart, filter bar, quality warning banner
-Next: Phase 6 - Execute
-Last activity: 2026-05-29 — Phase 6 planned (2 plans, 2 waves)
+Phase: 6 of 7 (Dashboard & Monitoring) 🔷 In Progress
+Plans: 2 planned (Plan 01 - Backend ✅, Plan 02 - Frontend 🔷)
+Status: Plan 01 completed - Dashboard backend with aggregation queries, CSV export, 7 Tauri commands; Plan 02 ready for frontend implementation
+Next: Phase 6 - Plan 02 (Dashboard Frontend)
+Last activity: 2026-05-30 — Phase 6 Plan 01 executed: Dashboard backend (2 min, 2 tasks)
 
-Progress: [==================..] 83%
+Progress: [====================] 92%
 
 ## Performance Metrics
 
@@ -65,6 +65,7 @@ Progress: [==================..] 83%
 | Phase 05-webhook-delivery-tracking P01 | 19 min | 3 tasks | 11 files |
 | Phase 05-webhook-delivery-tracking P01 | 19 min | 3 tasks | 11 files |
 | Phase 05-webhook-delivery-tracking P02 | 2 min | 3 tasks | 8 files |
+| Phase 06-dashboard-monitoring P01 | 2 min | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -115,6 +116,10 @@ Recent decisions affecting current work:
 - [Phase 05 Plan 01]: tokio runtime Handle for async sqlx from std::thread (block_on pattern)
 - [Phase 05 Plan 01]: Always return 200 even on errors (Zalo 5s timeout requirement)
 - [Phase 05-webhook-delivery-tracking]: Separate CampaignDetail page instead of modal — per-message table can have hundreds/thousands of rows, full page provides better scrolling/sorting/filtering UX
+- [Phase 06 Plan 01]: Dynamic SQL with String push for filtered campaigns (simpler than query builder for optional WHERE clauses)
+- [Phase 06 Plan 01]: Delivery trend delivery_rate calculated in post-processing (cannot compute percentage in GROUP BY aggregate)
+- [Phase 06 Plan 01]: get_daily_quota uses ZaloApiClient::get_oa_info for OA daily_quota + messages table for today's count
+- [Phase 06 Plan 01]: CSV export uses csv crate's Writer::from_writer(Vec::new()) pattern for in-memory generation
 
 ### Pending Todos
 
@@ -126,6 +131,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-29T13:52:51.409Z
-Stopped at: Phase 6 context gathered
-Resume file: .planning/phases/06-dashboard-monitoring/06-CONTEXT.md
+Last session: 2026-05-30T16:49:09.000Z
+Stopped at: Phase 6 Plan 01 completed — Dashboard backend
+Resume file: .planning/phases/06-dashboard-monitoring/06-02-PLAN.md
