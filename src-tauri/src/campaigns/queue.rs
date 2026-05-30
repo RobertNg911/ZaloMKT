@@ -115,7 +115,9 @@ pub async fn execute_campaign(
                 COALESCE(t.name, '') as template_name,
                 '' as contact_list_name,
                 c.total_contacts, c.sent_count, c.failed_count,
-                c.started_at, c.completed_at, c.created_at, c.updated_at
+                c.started_at, c.completed_at,
+                c.scheduled_at, c.timezone,
+                c.created_at, c.updated_at
          FROM campaigns c
          LEFT JOIN templates t ON c.template_id = t.id
          WHERE c.id = ?"
