@@ -310,6 +310,8 @@ mod tests {
                 ParamMapping { param_name: "customer_name".to_string(), column_name: "Name".to_string() },
                 ParamMapping { param_name: "order_id".to_string(), column_name: "order_id".to_string() },
             ],
+            scheduled_at: None,
+            timezone: None,
         };
 
         let result = compose_campaign(&pool, input).await.unwrap();
@@ -330,6 +332,8 @@ mod tests {
             template_id: 999,
             contact_list_date: "2026-05-29".to_string(),
             param_mapping: vec![],
+            scheduled_at: None,
+            timezone: None,
         };
 
         let result = compose_campaign(&pool, input).await;
@@ -355,6 +359,8 @@ mod tests {
             template_id: 1,
             contact_list_date: "2099-01-01".to_string(),
             param_mapping: vec![],
+            scheduled_at: None,
+            timezone: None,
         };
 
         let result = compose_campaign(&pool, input).await;
@@ -375,6 +381,8 @@ mod tests {
             param_mapping: vec![
                 ParamMapping { param_name: "customer_name".to_string(), column_name: "Name".to_string() },
             ],
+            scheduled_at: None,
+            timezone: None,
         };
 
         compose_campaign(&pool, input).await.unwrap();
@@ -399,6 +407,8 @@ mod tests {
             template_id: 1,
             contact_list_date: "2026-05-29".to_string(),
             param_mapping: vec![],
+            scheduled_at: None,
+            timezone: None,
         };
 
         compose_campaign(&pool, input).await.unwrap();
@@ -508,6 +518,8 @@ mod tests {
             template_id: 2,
             contact_list_date: "2026-05-29".to_string(),
             param_mapping: vec![],
+            scheduled_at: None,
+            timezone: None,
         };
 
         let result = compose_campaign(&pool, input).await.unwrap();

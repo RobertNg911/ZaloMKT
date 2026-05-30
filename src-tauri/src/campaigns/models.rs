@@ -15,6 +15,8 @@ pub struct Campaign {
     pub delivered_count: i64,
     pub started_at: Option<String>,
     pub completed_at: Option<String>,
+    pub scheduled_at: Option<String>,
+    pub timezone: Option<String>,
     pub created_at: String,
     pub updated_at: String,
 }
@@ -26,6 +28,8 @@ pub struct CampaignComposeInput {
     pub template_id: i64,
     pub contact_list_date: String,  // DATE(created_at) grouping key
     pub param_mapping: Vec<ParamMapping>,
+    pub scheduled_at: Option<String>,   // ISO datetime string, null = send immediately
+    pub timezone: Option<String>,       // IANA timezone, default "Asia/Ho_Chi_Minh"
 }
 
 /// One parameter mapping entry (param_name -> column_name)
@@ -91,6 +95,39 @@ pub struct CampaignResult {
     pub total: i64,
     pub sent: i64,
     pub failed: i64,
+}
+
+/// Input for cloning a campaign
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CloneCampaignInput {
+    pub source_campaign_id: i64,
+    pub new_name: String,
+}
+
+/// Result after cloning
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CloneCampaignResult {
+    pub new_campaign: Campaign,
+    pub contact_count: i64,
+}
+
+/// Input for resending failed messages from a campaign
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ResendFailedInput {
+    pub source_campaign_id: i64,
+    pub new_name: String,
+}
+
+/// Input for saving a partial campaign draft (all fields optional for work-in-progress)
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct DraftSaveInput {
+    pub campaign_id: Option<i64>,     // None = new draft, Some = update existing
+    pub name: Option<String>,
+    pub template_id: Option<i64>,
+    pub contact_list_date: Option<String>,
+    pub param_mapping: Option<Vec<ParamMapping>>,
+    pub scheduled_at: Option<String>,
+    pub timezone: Option<String>,
 }
 
 #[cfg(test)]
