@@ -6,14 +6,29 @@ import { Send, X, Loader2, AlertTriangle, Clock, BarChart3 } from "lucide-react"
 interface CampaignSendDialogProps {
   campaign: Campaign;
   input: CampaignComposeInput;
+  scheduledAt?: string | null;
+  timezone?: string | null;
   onConfirm: () => void;
   onCancel: () => void;
 }
 
-export function CampaignSendDialog({ campaign, input, onConfirm, onCancel }: CampaignSendDialogProps) {
+function formatScheduledDate(dateStr: string, tz: string | null | undefined): string {
+  try {
+    const d = new Date(dateStr);
+    return d.toLocaleString("vi-VN", {
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit",
+    }) + (tz ? ` (${tz})` : "");
+  } catch {
+    return dateStr + (tz ? ` (${tz})` : "");
+  }
+}
+
+export function CampaignSendDialog({ campaign, input, scheduledAt, timezone, onConfirm, onCancel }: CampaignSendDialogProps) {
   const [quotaInfo, setQuotaInfo] = useState<QuotaInfo | null>(null);
   const [loadingQuota, setLoadingQuota] = useState(true);
   const [confirming, setConfirming] = useState(false);
+  const isScheduled = !!scheduledAt;
 
   useEffect(() => {
     getQuotaInfo(input.template_id, campaign.total_contacts)
@@ -46,7 +61,7 @@ export function CampaignSendDialog({ campaign, input, onConfirm, onCancel }: Cam
       <div className="w-full max-w-lg rounded-xl border bg-white shadow-2xl p-6 space-y-5">
         {/* Header */}
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-semibold">Send Campaign</h2>
+          <h2 className="text-xl font-semibold">{isScheduled ? "Schedule Campaign" : "Send Campaign"}</h2>
           {!confirming && (
             <button onClick={onCancel} className="p-1 hover:bg-muted rounded-md">
               <X className="h-5 w-5 text-muted-foreground" />
@@ -76,6 +91,12 @@ export function CampaignSendDialog({ campaign, input, onConfirm, onCancel }: Cam
             <span className="text-muted-foreground">Mapped params</span>
             <span>{input.param_mapping.length} of {campaign.total_contacts > 0 ? "all" : "0"}</span>
           </div>
+          {isScheduled && scheduledAt && (
+            <div className="flex justify-between pt-1 border-t">
+              <span className="text-muted-foreground">Scheduled for</span>
+              <span className="font-medium text-amber-700">{formatScheduledDate(scheduledAt, timezone)}</span>
+            </div>
+          )}
         </div>
 
         {/* Quota info section */}
@@ -158,7 +179,7 @@ export function CampaignSendDialog({ campaign, input, onConfirm, onCancel }: Cam
           </button>
           <button
             onClick={handleConfirm}
-            disabled={confirming || (quotaInfo !== null && !quotaInfo.within_time_window)}
+            disabled={confirming || (quotaInfo !== null && !quotaInfo.within_time_window && !isScheduled)}
             className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-50"
           >
             {confirming ? (
@@ -169,7 +190,7 @@ export function CampaignSendDialog({ campaign, input, onConfirm, onCancel }: Cam
             ) : (
               <>
                 <Send className="h-4 w-4" />
-                Send Now
+                {isScheduled ? "Schedule Send" : "Send Now"}
               </>
             )}
           </button>

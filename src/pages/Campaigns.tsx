@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import type { UserInfo } from "../types/auth";
-import type { Campaign, CampaignComposeInput } from "../types/campaigns";
+import type { Campaign, CampaignComposeInput, DraftSaveInput } from "../types/campaigns";
 import { composeCampaign, getCampaignList } from "../lib/campaigns";
 import { CampaignComposer } from "../components/CampaignComposer";
 import { CampaignList } from "../components/CampaignList";
@@ -22,6 +22,11 @@ export default function Campaigns({ user: _user, onViewDetail }: CampaignsProps)
   const [pendingCampaign, setPendingCampaign] = useState<Campaign | null>(null);
   const [sending, setSending] = useState(false);
   const [sendingCampaignId, setSendingCampaignId] = useState<number | null>(null);
+
+  // Draft resume state
+  const [resumeData, setResumeData] = useState<DraftSaveInput | null>(null);
+  // Used by handleResumeDraft in Task 3
+  void setResumeData;
 
   const loadCampaigns = useCallback(async () => {
     try {
@@ -95,6 +100,16 @@ export default function Campaigns({ user: _user, onViewDetail }: CampaignsProps)
     setPendingCampaign(null);
   };
 
+  const handleSaveDraft = async (input: DraftSaveInput) => {
+    try {
+      const { saveDraft } = await import("../lib/campaigns");
+      await saveDraft(input);
+    } catch (e) {
+      console.error("Save draft failed", e);
+      alert(String(e));
+    }
+  };
+
   const refreshList = () => {
     loadCampaigns();
   };
@@ -145,7 +160,7 @@ export default function Campaigns({ user: _user, onViewDetail }: CampaignsProps)
 
       {/* Tab content */}
       {activeTab === "compose" ? (
-        <CampaignComposer onCompose={handleCompose} />
+        <CampaignComposer onCompose={handleCompose} onSaveDraft={handleSaveDraft} initialData={resumeData} />
       ) : (
         loading ? (
           <div className="text-center text-muted-foreground py-12">Loading campaigns...</div>
@@ -159,6 +174,8 @@ export default function Campaigns({ user: _user, onViewDetail }: CampaignsProps)
         <CampaignSendDialog
           campaign={pendingCampaign}
           input={pendingInput}
+          scheduledAt={pendingInput.scheduled_at}
+          timezone={pendingInput.timezone}
           onConfirm={handleConfirmSend}
           onCancel={handleCancelSend}
         />
