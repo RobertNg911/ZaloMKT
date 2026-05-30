@@ -40,11 +40,11 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **CAMP-04**: Campaign status is tracked (draft → sending → completed / partial / failed)
 - [x] **CAMP-05**: Campaign history is listed with status, date, sent/failed counts
 - [x] **CAMP-06**: Error messages from Zalo API are mapped to human-readable text
-- [ ] **CAMP-07**: User can schedule a campaign for future date/time (with timezone)
-- [ ] **CAMP-08**: Scheduling runs in background via system tray, even when app is minimized
-- [ ] **CAMP-09**: User can save a campaign as draft and resume later
-- [ ] **CAMP-10**: User can clone an existing campaign as a new draft
-- [ ] **CAMP-11**: User can resend failed messages from a campaign (preserving original params)
+- [x] **CAMP-07**: User can schedule a campaign for future date/time (with timezone)
+- [x] **CAMP-08**: Scheduling runs in background via system tray, even when app is minimized
+- [x] **CAMP-09**: User can save a campaign as draft and resume later
+- [x] **CAMP-10**: User can clone an existing campaign as a new draft
+- [x] **CAMP-11**: User can resend failed messages from a campaign (preserving original params)
 
 ### Dashboard & Monitoring
 
@@ -124,11 +124,11 @@ Explicitly excluded. Documented to prevent scope creep.
 | CAMP-04 | Phase 4 | Complete |
 | CAMP-05 | Phase 4 | Complete |
 | CAMP-06 | Phase 4 | Complete |
-| CAMP-07 | Phase 7 | Pending |
-| CAMP-08 | Phase 7 | Pending |
-| CAMP-09 | Phase 7 | Pending |
-| CAMP-10 | Phase 7 | Pending |
-| CAMP-11 | Phase 7 | Pending |
+| CAMP-07 | Phase 7 | Complete |
+| CAMP-08 | Phase 7 | Complete |
+| CAMP-09 | Phase 7 | Complete |
+| CAMP-10 | Phase 7 | Complete |
+| CAMP-11 | Phase 7 | Complete |
 | DASH-01 | Phase 6 | Complete |
 | DASH-02 | Phase 6 | Complete |
 | DASH-03 | Phase 6 | Complete |

@@ -16,7 +16,7 @@ ZaloMKT will be built in 7 phases, from Tauri desktop app foundation (scaffold, 
 - [x] **Phase 4: Send Engine** - Campaign compose, queue-based send, and per-message status tracking
 - [ ] **Phase 5: Webhook & Delivery Tracking** - Delivery event processing and per-message status updates
 - [x] **Phase 6: Dashboard & Monitoring** - Charts, quota display, quality indicators, and report export (completed 2026-05-30)
-- [ ] **Phase 7: Scheduling & Campaign Operations** - Time-based scheduling, drafts, cloning, and resend
+- [x] **Phase 7: Scheduling & Campaign Operations** - Time-based scheduling, drafts, cloning, and resend (completed 2026-05-30)
 
 ## Phase Details
 
@@ -135,4 +135,4 @@ Plans:
 | 4. Send Engine | 2/2 | Complete    | 2026-05-29 |
 | 5. Webhook & Delivery Tracking | 2/2 | Complete | 2026-05-29 |
 | 6. Dashboard & Monitoring | 2/2 | Complete   | 2026-05-30 |
-| 7. Scheduling & Operations | 0/0 | Not started | - |
+| 7. Scheduling & Operations | 2/2 | Complete   | 2026-05-30 |
